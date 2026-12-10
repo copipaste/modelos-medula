@@ -1,0 +1,97 @@
+/* Shared reading scale for the eleven directions. Each design keeps its own layout. */
+.concept .inventory-chrome button { font-size: 12px; line-height: 1.35; }
+.concept .metric-band span { font-size: 12px; }
+.concept .stock-table th { font-size: 11px; line-height: 1.35; }
+.concept .product-link strong,
+.concept .compact-main strong { font-size: 13px; line-height: 1.35; }
+.concept .product-link small,
+.concept .compact-main small { font-size: 11px; line-height: 1.35; }
+.concept .real-nav-search-field { min-height: 38px; }
+.concept .real-nav-search-field input { font-size: 12px; line-height: 1.4; }
+.concept .real-nav-heading strong { font-size: 11px; line-height: 1.35; }
+.concept .real-nav-heading small,
+.concept .real-nav-group-count { font-size: 10px; }
+.concept-b .real-nav-b .real-nav-heading strong { font-size: 15px; }
+.concept .real-nav-dashboard,
+.concept .real-nav-group-toggle,
+.concept .real-nav-item { line-height: 1.4; }
+.concept .real-nav-dashboard { min-height: 38px; font-size: 12px; }
+.concept .real-nav-group-toggle { min-height: 38px; font-size: 12px; }
+.concept .real-nav-item { min-height: 34px; font-size: 12px; }
+.concept .real-nav-item small { font-size: 10px; line-height: 1.35; }
+.concept .real-nav-empty { font-size: 12px; }
+.concept .real-nav-item>span,
+.concept .real-nav-group-toggle>span { overflow: visible; text-overflow: clip; white-space: normal; }
+.concept .lab-sidebar-company strong,
+.concept .lab-sidebar-user strong { font-size: 12px; line-height: 1.3; }
+.concept .lab-sidebar-company small,
+.concept .lab-sidebar-user small { font-size: 10px; line-height: 1.3; }
+.concept .lab-sidebar-brand>span,
+.concept .lab-sidebar-avatar { font-size: 10px; }
+.concept .real-nav-flyout-title { font-size: 12px; line-height: 1.35; }
+.concept .real-nav-compact .real-nav-item { font-size: 12px; min-height: 36px; }
+.concept .real-nav-compact .real-nav-group-items,
+.concept .real-nav-compact .real-nav-search-popover { width: 270px; }
+.concept-e .e-rail-label,
+.concept-g .g-rail-title { font-size: 11px; }
+.concept-g .g-rail-tip p { font-size: 11px; }
+
+@media (min-width: 901px) {
+  .concept-a .a-sidebar { width: 244px; flex-basis: 244px; }
+  .concept-b .lab-sidebar { width: 264px; flex-basis: 264px; }
+  .concept-c .c-rail { width: 72px; flex-basis: 72px; }
+  .concept-d .lab-sidebar-d { width: 266px; flex-basis: 266px; }
+  .concept-e .e-rail { width: 252px; flex-basis: 252px; }
+  .concept-f .lab-sidebar { width: 254px; flex-basis: 254px; }
+  .concept-g .g-rail { width: 258px; flex-basis: 258px; }
+  .concept-h .lab-sidebar { width: 254px; flex-basis: 254px; }
+  .concept-i .lab-sidebar { width: 256px; flex-basis: 256px; }
+  .concept-j .lab-sidebar { width: 254px; flex-basis: 254px; }
+  .concept-k .lab-sidebar-k { width: 270px; flex-basis: 270px; }
+
+  /* Dense directory variants retain their character while meeting the same reading floor. */
+  .concept-b .real-nav-b .real-nav-item,
+  .concept-e .real-nav-e .real-nav-item,
+  .concept-g .real-nav-g .real-nav-item,
+  .concept-h .real-nav-h .real-nav-item,
+  .concept-i .real-nav-i .real-nav-item,
+  .concept-j .real-nav-j .real-nav-item { min-height: 32px; font-size: 12px; }
+  .concept-e .real-nav-e .real-nav-group-toggle,
+  .concept-g .real-nav-g .real-nav-group-toggle,
+  .concept-h .real-nav-h .real-nav-group-toggle,
+  .concept-i .real-nav-i .real-nav-group-toggle,
+  .concept-j .real-nav-j .real-nav-group-toggle { font-size: 11.5px; }
+  .concept-e .real-nav-e .real-nav-group-index,
+  .concept-e .real-nav-e .real-nav-item-index,
+  .concept-h .real-nav-h .real-nav-group-index,
+  .concept-h .real-nav-h .real-nav-item-index { font-size: 10px; }
+}
+
+@media (max-width: 900px) {
+  .concept .lab-sidebar,
+  .concept-d .lab-sidebar-d,
+  .concept-k .lab-sidebar-k,
+  .concept-a .a-sidebar,
+  .concept-c .c-rail,
+  .concept-e .e-rail,
+  .concept-g .g-rail { width: 68px; flex-basis: 68px; }
+  .concept .real-nav-search-trigger,
+  .concept .real-nav-dashboard,
+  .concept .real-nav-group-toggle { width: 44px; min-height: 44px; }
+  .concept .real-nav-group-items,
+  .concept .real-nav-search-popover { width: min(270px, calc(100vw - 84px)); }
+}
+
+@media (max-width: 650px) {
+  .concept .inventory-chrome button { font-size: 11px; }
+  .concept .filter-pill { font-size: 11px; }
+  .concept .lab-sidebar,
+  .concept-d .lab-sidebar-d,
+  .concept-k .lab-sidebar-k,
+  .concept-a .a-sidebar,
+  .concept-c .c-rail,
+  .concept-e .e-rail,
+  .concept-g .g-rail { width: 56px; flex-basis: 56px; }
+  .concept .real-nav-group-items,
+  .concept .real-nav-search-popover { width: min(270px, calc(100vw - 72px)); }
+}
