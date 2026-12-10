@@ -85,3 +85,31 @@
 #app.lab-bar-hidden .c-columns{flex:1;min-height:0}
 @media(max-width:700px){.lab-bar{position:relative}.lab-identity{padding-right:45px}.lab-bar-hide{position:absolute;top:12px;right:14px;width:36px;min-height:36px;padding:0}.lab-bar-hide span{display:none}.lab-bar-reveal{min-height:44px}}
 @media(max-width:900px){.real-nav.has-search .real-nav-dashboard{display:flex}.real-nav.has-search .real-nav-group{display:block}.real-nav.has-search .real-nav-filtered{display:none}}
+
+/* Persistent account context for the two layouts without a global topbar. */
+.concept-e .e-brand,.concept-g .g-brand{padding-bottom:12px}
+.concept-e .rail-company,.concept-g .rail-company,.concept-e .rail-user,.concept-g .rail-user{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border-radius:9px}
+.concept-e .rail-company,.concept-g .rail-company{margin-bottom:15px}
+.concept-e .rail-user,.concept-g .rail-user{margin-top:auto;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:0;padding-top:14px}
+.concept-e .rail-context-avatar,.concept-g .rail-context-avatar{flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;font-size:10px;font-weight:800}
+.concept-e .rail-context-copy,.concept-g .rail-context-copy{min-width:0;display:block}
+.concept-e .rail-context-copy strong,.concept-g .rail-context-copy strong,.concept-e .rail-context-copy small,.concept-g .rail-context-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.concept-e .rail-context-copy strong,.concept-g .rail-context-copy strong{font-size:12px;line-height:1.3}
+.concept-e .rail-context-copy small,.concept-g .rail-context-copy small{font-size:10px;line-height:1.3;margin-top:3px}
+.concept-e .rail-company{background:#e8efe6;color:#315443}
+.concept-e .rail-company .rail-context-avatar{background:#d1e3d2;color:#25503b}
+.concept-e .rail-user{color:#506753}
+.concept-e .rail-user .rail-context-avatar{background:#e4eae0;color:#315443}
+.concept-e .rail-context-copy small{color:#778d7a}
+.concept-g .rail-company{background:#235358;color:#e5f4ef}
+.concept-g .rail-company .rail-context-avatar{background:#bce9dc;color:#174b49}
+.concept-g .rail-user{color:#d5e9e3}
+.concept-g .rail-user .rail-context-avatar{background:#367074;color:#fff}
+.concept-g .rail-context-copy small{color:#9cc3ba}
+.concept-g .g-rail-tip{margin:0 9px}
+@media(max-width:900px){
+  .concept-e .rail-company,.concept-g .rail-company,.concept-e .rail-user,.concept-g .rail-user{justify-content:center;padding:9px 0}
+  .concept-e .rail-company,.concept-g .rail-company{margin-bottom:10px}
+  .concept-e .rail-context-copy,.concept-g .rail-context-copy{display:none}
+  .concept-e .rail-context-avatar,.concept-g .rail-context-avatar{flex-basis:34px;width:34px;height:34px}
+}
