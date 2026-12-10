@@ -30,7 +30,7 @@ El repositorio debe incluir `public/brand/`, `package.json` y `package-lock.json
 
 La URL conserva la dirección y la vista. Por ejemplo, `/?design=g&view=stock` abre «Mapa de almacenes» y `/?design=j&view=transfer` abre el traspaso guiado.
 
-Para ver una propuesta a pantalla completa, pulsa **Ocultar barra** en el comparador. El botón flotante **Mostrar barra** la recupera. La elección se recuerda en este navegador.
+El prototipo abre directamente a pantalla completa. El botón flotante **Diseños** abre un selector compacto para cambiar entre las once propuestas y sus tres vistas; pulsa fuera del panel o presiona Escape para cerrarlo. La URL conserva la propuesta y la vista elegidas.
 
 ## Direcciones
 

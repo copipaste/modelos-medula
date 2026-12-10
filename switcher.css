@@ -1,0 +1,29 @@
+/* The design comparison stays available without taking space above the ERP views. */
+.lab-switcher-dismiss{position:fixed;inset:0;z-index:119;background:#0f201b24}
+.lab-switcher{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:120;width:max-content;max-width:calc(100vw - 24px);font-family:'DM Sans',sans-serif;color:#24372e}
+.lab-switcher-trigger{display:flex;align-items:center;justify-content:center;gap:8px;min-height:38px;margin:auto;padding:7px 11px;border:1px solid #446154;border-radius:999px;background:#1c332a;color:#fff;box-shadow:0 8px 24px #0c211c38;font-size:12px;font-weight:700;white-space:nowrap}
+.lab-switcher-trigger:hover{background:#294b3c}
+.lab-switcher-trigger b{display:grid;place-items:center;min-width:24px;height:23px;padding:0 5px;border-radius:50%;background:#dceaca;color:#19382a;font-size:10px}
+.lab-switcher-trigger[aria-expanded="true"]>svg:last-child{transform:rotate(180deg)}
+.lab-switcher :is(button):focus-visible{outline:3px solid #77ac83;outline-offset:3px}
+.lab-switcher-panel{width:min(436px,calc(100vw - 24px));max-height:calc(100dvh - 68px);overflow-y:auto;margin-top:9px;padding:17px;border:1px solid #d9e5dc;border-radius:18px;background:#fff;box-shadow:0 20px 60px #10291d40;scrollbar-width:thin}
+.lab-switcher-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lab-switcher-head strong,.lab-switcher-head span{display:block}
+.lab-switcher-head strong{font-family:Manrope,sans-serif;font-size:16px;color:#1c3429}
+.lab-switcher-head span{margin-top:3px;font-size:11px;color:#71867a}
+.lab-switcher-close{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;padding:0;border:0;border-radius:9px;background:#eff4ef;color:#4c6556}
+.lab-switcher-close:hover{background:#e1ebe2}
+.lab-switcher-current{display:flex;flex-direction:column;gap:3px;margin:16px 0;padding:11px 12px;border-radius:11px;background:#edf4ed}
+.lab-switcher-current strong{font-size:12px;color:#1c5138}
+.lab-switcher-current span{font-size:10px;line-height:1.35;color:#617b68}
+.lab-switcher-label{margin:14px 1px 8px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#657b6b}
+.lab-switcher-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lab-switcher-views button,.lab-switcher-grid button{min-height:40px;border:1px solid #dfe7df;border-radius:10px;background:#fff;color:#455b4b;font-size:11px;font-weight:700}
+.lab-switcher-views button:hover,.lab-switcher-grid button:hover{border-color:#9dbca3;background:#f5f9f5}
+.lab-switcher-views button.active,.lab-switcher-grid button.active{border-color:#2a6342;background:#e2efe3;color:#214c32}
+.lab-switcher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lab-switcher-grid button{display:flex;align-items:center;gap:9px;min-width:0;padding:8px 10px;text-align:left}
+.lab-switcher-grid button small{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:7px;background:#edf2eb;color:#4d7055;font-size:10px;font-weight:800}
+.lab-switcher-grid button.active small{background:#2a6342;color:#fff}
+.lab-switcher-grid button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:500px){.lab-switcher{top:8px}.lab-switcher-trigger{min-height:40px}.lab-switcher-panel{max-height:calc(100dvh - 60px);padding:13px}.lab-switcher-grid{grid-template-columns:1fr 1fr}.lab-switcher-grid button{gap:5px;padding:7px}.lab-switcher-grid button span{font-size:10px}}

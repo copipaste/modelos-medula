@@ -130,15 +130,9 @@ const filteredProducts = () => products.filter((product) => {
   return matchesText && matchesStatus;
 });
 
-const labBarStorageKey = 'medula-design-lab:bar-hidden';
-function readLabBarVisibility() {
-  try { return window.localStorage.getItem(labBarStorageKey) !== 'true'; }
-  catch { return true; }
-}
-
 const params = new URLSearchParams(location.search);
 const state = {
-  labBarVisible: readLabBarVisibility(),
+  switcherOpen: false,
   concept: concepts[params.get('design')] ? params.get('design') : 'a',
   view: ['stock', 'detail', 'transfer'].includes(params.get('view')) ? params.get('view') : 'stock',
   product: 'pastillas',
@@ -181,27 +175,26 @@ function setView(view) {
   if (state.concept === 'a' && view !== 'stock') requestAnimationFrame(() => root.querySelector('[data-dialog-start]')?.focus());
 }
 
-function controlBar() {
-  return `<header class="lab-bar">
-    <div class="lab-top"><div class="lab-identity"><span class="lab-mark">M</span><div><strong>Medula · exploración de interfaz</strong><span>11 direcciones / 3 vistas cada una · datos de ejemplo</span></div></div>
-    <div class="lab-group views" role="group" aria-label="Elegir vista">
-      ${[['stock', 'Stock'], ['detail', 'Producto'], ['transfer', 'Traspaso']].map(([key, label]) => `<button class="lab-view ${state.view === key ? 'active' : ''}" data-view="${key}" aria-pressed="${state.view === key}">${label}</button>`).join('')}
-    </div><div class="lab-note"><strong>${concepts[state.concept].short}</strong><span>${concepts[state.concept].caption}</span></div>
-    <button type="button" class="lab-bar-hide" data-action="hide-lab-bar" aria-label="Ocultar barra de comparación" title="Ocultar barra de comparación">${icon('down', 15)}<span>Ocultar barra</span></button></div>
-    <div class="lab-direction-grid" role="group" aria-label="Elegir dirección de diseño">
-      ${Object.entries(concepts).map(([key, concept]) => `<button class="lab-choice ${state.concept === key ? 'active' : ''}" data-concept="${key}" aria-pressed="${state.concept === key}" title="${concept.caption}"><small>${key.toUpperCase()}</small><span>${concept.name}</span>${key >= 'd' ? '<i aria-label="Nueva dirección"></i>' : ''}</button>`).join('')}
-    </div>
-  </header>`;
+function floatingSwitcher() {
+  const concept = concepts[state.concept];
+  return `${state.switcherOpen ? '<div class="lab-switcher-dismiss" data-action="close-switcher" aria-hidden="true"></div>' : ''}
+    <div class="lab-switcher">
+      <button type="button" class="lab-switcher-trigger" data-action="toggle-switcher" aria-expanded="${state.switcherOpen}" ${state.switcherOpen ? 'aria-controls="lab-switcher-panel"' : ''} aria-label="Cambiar interfaz: ${concept.name}, ${state.view === 'detail' ? 'Producto' : state.view === 'transfer' ? 'Traspaso' : 'Stock'}">${icon('grid', 16)}<span>Diseños</span><b>${state.concept.toUpperCase()}</b>${icon('down', 14)}</button>
+      ${state.switcherOpen ? `<section id="lab-switcher-panel" class="lab-switcher-panel" aria-label="Comparar interfaces">
+        <div class="lab-switcher-head"><div><strong>Explorar interfaces</strong><span>11 diseños · 3 vistas · datos de ejemplo</span></div><button type="button" class="lab-switcher-close" data-action="close-switcher" aria-label="Cerrar selector">${icon('close', 17)}</button></div>
+        <div class="lab-switcher-current"><strong>${concept.name}</strong><span>${concept.caption}</span></div>
+        <div class="lab-switcher-label">Vista</div>
+        <div class="lab-switcher-views" role="group" aria-label="Elegir vista">${[['stock', 'Stock'], ['detail', 'Producto'], ['transfer', 'Traspaso']].map(([key, label]) => `<button type="button" class="${state.view === key ? 'active' : ''}" data-switcher-view="${key}" aria-pressed="${state.view === key}">${label}</button>`).join('')}</div>
+        <div class="lab-switcher-label">Diseño</div>
+        <div class="lab-switcher-grid" role="group" aria-label="Elegir diseño">${Object.entries(concepts).map(([key, item]) => `<button type="button" class="${state.concept === key ? 'active' : ''}" data-concept="${key}" aria-pressed="${state.concept === key}" title="${item.caption}"><small>${key.toUpperCase()}</small><span>${item.name}</span></button>`).join('')}</div>
+      </section>` : ''}
+    </div>`;
 }
 
-function setLabBarVisible(visible) {
-  state.labBarVisible = visible;
-  try {
-    if (visible) window.localStorage.removeItem(labBarStorageKey);
-    else window.localStorage.setItem(labBarStorageKey, 'true');
-  } catch { /* The control still works when browser storage is unavailable. */ }
+function setSwitcherOpen(open) {
+  state.switcherOpen = open;
   render();
-  root.querySelector(visible ? '.lab-bar-hide' : '.lab-bar-reveal')?.focus({ preventScroll: true });
+  root.querySelector(open ? '.lab-switcher-close' : '.lab-switcher-trigger')?.focus({ preventScroll: true });
 }
 
 function inventoryChrome() {
@@ -462,14 +455,16 @@ function render() {
   const query = new URLSearchParams({ design: state.concept, view: state.view });
   history.replaceState(null, '', `${location.pathname}?${query}`);
   const extraApi = { state, products, stockRecords, icon, number, money, total, available, status, selectedProduct, selectedTransferProduct, selectedAvailable, scopedRecords, filteredRecords, filteredProducts, searchControl, filterControls, emptyState, stockTable, stockRecordPanel, compactList, metricBand, warehouseBreakdown, movementList, productHeading, detailNumbers, detailTabs, transferFields, transferSuccess, escapeHtml, sharedSidebar, moduleNav, inventoryChrome, inventoryActions };
-  root.classList.toggle('lab-bar-hidden', !state.labBarVisible);
-  root.innerHTML = `${state.labBarVisible ? controlBar() : `<button type="button" class="lab-bar-reveal" data-action="show-lab-bar" aria-label="Mostrar barra de comparación" title="Mostrar barra de comparación">${icon('grid', 16)}<span>Mostrar barra</span></button>`}${state.concept === 'a' ? renderA() : state.concept === 'b' ? renderB() : state.concept === 'c' ? renderC() : renderExtra(state.concept, state.view, extraApi)}${state.demoMessage ? `<div class="demo-toast" role="status"><span>${escapeHtml(state.demoMessage)}</span><button type="button" data-action="close-demo" aria-label="Cerrar aviso">${icon('close', 15)}</button></div>` : ''}`;
+  root.classList.add('lab-bar-hidden');
+  root.innerHTML = `${floatingSwitcher()}${state.concept === 'a' ? renderA() : state.concept === 'b' ? renderB() : state.concept === 'c' ? renderC() : renderExtra(state.concept, state.view, extraApi)}${state.demoMessage ? `<div class="demo-toast" role="status"><span>${escapeHtml(state.demoMessage)}</span><button type="button" data-action="close-demo" aria-label="Cerrar aviso">${icon('close', 15)}</button></div>` : ''}`;
   document.title = `${concepts[state.concept].name} · ${state.view === 'stock' ? 'Stock' : state.view === 'detail' ? 'Producto' : 'Traspaso'} · Medula ERP`;
 }
 
 root.addEventListener('click', (event) => {
   const conceptButton = event.target.closest('[data-concept]');
-  if (conceptButton) { state.concept = conceptButton.dataset.concept; state.navOpen = [...navDefaults[state.concept]]; state.step = 1; state.moduleSearch = ''; state.navSearchOpen = false; state.navFlyout = null; render(); return; }
+  if (conceptButton) { state.concept = conceptButton.dataset.concept; state.switcherOpen = false; state.navOpen = [...navDefaults[state.concept]]; state.step = 1; state.moduleSearch = ''; state.navSearchOpen = false; state.navFlyout = null; render(); window.scrollTo(0, 0); root.querySelector('.lab-switcher-trigger')?.focus({ preventScroll: true }); return; }
+  const switcherViewButton = event.target.closest('[data-switcher-view]');
+  if (switcherViewButton) { state.switcherOpen = false; setView(switcherViewButton.dataset.switcherView); window.scrollTo(0, 0); root.querySelector('.lab-switcher-trigger')?.focus({ preventScroll: true }); return; }
   const themeButton = event.target.closest('[data-theme]');
   if (themeButton) { state.themeChoice = themeButton.dataset.theme; state.demoMessage = `Tema «${themeButton.textContent.trim()}» seleccionado como maqueta. La paleta de cada propuesta se mantiene para compararlas.`; render(); return; }
   const detailTabButton = event.target.closest('[data-detail-tab]');
@@ -497,8 +492,8 @@ root.addEventListener('click', (event) => {
   const warehouseButton = event.target.closest('[data-warehouse]');
   if (warehouseButton) { state.warehouse = warehouseButton.dataset.warehouse; render(); return; }
   const actionButton = event.target.closest('[data-action]');
-  if (actionButton?.dataset.action === 'hide-lab-bar') { setLabBarVisible(false); return; }
-  if (actionButton?.dataset.action === 'show-lab-bar') { setLabBarVisible(true); return; }
+  if (actionButton?.dataset.action === 'toggle-switcher') { setSwitcherOpen(!state.switcherOpen); return; }
+  if (actionButton?.dataset.action === 'close-switcher') { setSwitcherOpen(false); return; }
   if (actionButton?.dataset.action === 'toggle-module-search') {
     state.navSearchOpen = !state.navSearchOpen;
     state.navFlyout = null;
@@ -557,7 +552,9 @@ root.addEventListener('submit', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && state.concept === 'a' && state.view !== 'stock') setView('stock');
+  if (event.key !== 'Escape') return;
+  if (state.switcherOpen) { setSwitcherOpen(false); return; }
+  if (state.concept === 'a' && state.view !== 'stock') setView('stock');
 });
 
 if (typeof window !== 'undefined') window.matchMedia('(max-width: 900px)').addEventListener('change', render);
