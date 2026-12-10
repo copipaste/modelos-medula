@@ -1,22 +1,22 @@
-/* C · Contexto continuo: navy workspace, blue actions and orange context. */
+/* C · Contexto continuo: deep blue structure and warm yellow context. */
 .concept-c {
-  --c-canvas: #f2f6ff;
+  --c-canvas: #e8effc;
   --c-surface: #fff;
-  --c-ink: #1d2c4d;
+  --c-ink: #172a4c;
   --c-muted: #52637f;
-  --c-line: #d7e2f4;
-  --c-blue: #2053b7;
-  --c-blue-hover: #173f92;
-  --c-orange: #a54505;
-  --c-orange-bright: #ffbf79;
-  --c-orange-tint: #fff0df;
-  --c-blue-tint: #e6efff;
+  --c-line: #cbd9ef;
+  --c-blue: #173c82;
+  --c-blue-hover: #102b61;
+  --c-gold: #664804;
+  --c-gold-bright: #ffe08a;
+  --c-gold-tint: #fff2c8;
+  --c-blue-tint: #dfeaff;
   --parity-bg: var(--c-surface);
   --parity-fg: var(--c-ink);
   --parity-muted: var(--c-muted);
   --parity-line: var(--c-line);
-  --parity-active: var(--c-orange-tint);
-  --parity-accent: var(--c-orange);
+  --parity-active: var(--c-gold-tint);
+  --parity-accent: var(--c-gold);
   --real-flyout-bg: #1a3561;
   --real-flyout-ink: #e5edff;
   background: var(--c-canvas);
@@ -25,35 +25,35 @@
   caret-color: var(--c-blue);
 }
 
-.concept-c ::selection { background: #ffd4a7; color: var(--c-ink); }
+.concept-c ::selection { background: var(--c-gold-bright); color: var(--c-ink); }
 .concept-c :is(button, input, select, textarea, summary):focus-visible {
   outline: 2px solid var(--c-blue);
   outline-offset: 2px;
 }
 
 /* Compact left navigation. */
-.concept-c .c-rail { background: #112a52; color: #d1dffc; }
-.concept-c .c-brand { background: #ffcf9a; }
+.concept-c .c-rail { background: #0c244b; color: #d7e4ff; }
+.concept-c .c-brand { background: var(--c-gold-bright); }
 .concept-c .real-nav {
-  --real-active-bg: var(--c-orange-bright);
+  --real-active-bg: var(--c-gold-bright);
   --real-active-ink: #142b4d;
 }
-.concept-c .real-nav-group-toggle.active-group { color: var(--c-orange-bright); }
+.concept-c .real-nav-group-toggle.active-group { color: var(--c-gold-bright); }
 .concept-c .real-nav-dashboard,
 .concept-c .real-nav-group-toggle,
 .concept-c .real-nav-search-trigger { color: #d1dffc; }
 .concept-c .real-nav-dashboard:hover,
 .concept-c .real-nav-group-toggle:hover,
-.concept-c .real-nav-search-trigger:hover { background: #244678; }
+.concept-c .real-nav-search-trigger:hover { background: #234779; }
 .concept-c .real-nav-group.flyout-open>.real-nav-group-toggle,
 .concept-c .real-nav-item.current {
-  background: var(--c-orange-bright);
+  background: var(--c-gold-bright);
   color: #142b4d;
 }
 .concept-c .real-nav-group-items,
 .concept-c .real-nav-search-popover { border-color: #496a9e; }
-.concept-c .real-nav-group-items { border-left: 1px solid #ffbf79; }
-.concept-c .real-nav-flyout-title { color: var(--c-orange-bright); }
+.concept-c .real-nav-group-items { border-left: 1px solid var(--c-gold-bright); }
+.concept-c .real-nav-flyout-title { color: var(--c-gold-bright); }
 .concept-c .c-rail-bottom span { background: #35598b; color: #fff; }
 
 /* Workspace header and section picker. */
@@ -63,18 +63,19 @@
   color: #40567a;
 }
 .concept-c .c-top>div>span:not(.c-top-indicator):not(.c-top-avatar) { color: #647798; }
-.concept-c .c-top-indicator { background: var(--c-orange); }
+.concept-c .c-top-indicator { background: var(--c-gold); }
 .concept-c .c-top-avatar { background: var(--c-blue-tint); color: var(--c-blue); }
 .concept-c .inventory-nav-c {
-  background: #eaf1ff;
-  border-color: var(--c-line);
+  background: #173765;
+  border-color: #284a7e;
 }
 .concept-c .inventory-c-selector summary {
-  background: #fff;
-  border-color: #abc3eb;
-  color: #405b88;
+  background: var(--c-gold-bright);
+  border-color: #f0cd72;
+  color: #4a3b19;
 }
 .concept-c .inventory-c-selector summary strong { color: var(--c-blue); }
+.concept-c .inventory-c-selector summary:hover { background: #ffebad; }
 .concept-c .inventory-c-menu {
   border-color: #b9cae8;
   box-shadow: 0 14px 34px #18335d24;
@@ -82,14 +83,17 @@
 .concept-c .inventory-c-menu button { color: #34557f; }
 .concept-c .inventory-c-menu button.active,
 .concept-c .inventory-c-menu button:hover {
-  background: var(--c-orange-tint);
-  color: var(--c-orange);
+  background: var(--c-gold-tint);
+  color: var(--c-gold);
 }
 
 /* Stock list and context panel. */
 .concept-c .c-head span { color: var(--c-muted); }
 .concept-c .c-head h1,
 .concept-c .c-aside h2 { color: var(--c-ink); }
+.concept-c .metric-band { box-shadow: 0 5px 22px #173c820d; }
+.concept-c .metric-band>div:nth-child(2) { background: var(--c-gold-tint); }
+.concept-c .metric-band>div:nth-child(2) strong { color: var(--c-blue); }
 .concept-c .c-circle-action,
 .concept-c .button-primary {
   background: var(--c-blue);
@@ -118,48 +122,60 @@
 }
 .concept-c .search-field:focus-within {
   border-color: var(--c-blue);
-  box-shadow: 0 0 0 3px #2053b721;
+  box-shadow: 0 0 0 3px #173c8221;
 }
 .concept-c .search-field input::placeholder { color: var(--c-muted); }
 .concept-c .filter-pill { color: #415679; }
 .concept-c .filter-pill:hover { background: var(--c-blue-tint); }
 .concept-c .c-toolbar .filter-pill.active,
 .concept-c .filter-pill.active {
-  background: var(--c-orange-tint);
-  color: var(--c-orange);
+  background: var(--c-gold-tint);
+  color: var(--c-gold);
 }
 .concept-c .compact-row { color: #4b5e7e; }
-.concept-c .compact-row:hover { background: #e6efff; }
+.concept-c .compact-row:hover { background: #dfeaff; }
 .concept-c .compact-row.selected {
-  background: var(--c-orange-tint);
-  color: var(--c-orange);
+  background: #fff0bd;
+  color: var(--c-ink);
 }
 .concept-c .compact-main strong { color: var(--c-ink); }
 .concept-c .compact-main small,
 .concept-c .compact-number small { color: var(--c-muted); }
 .concept-c .compact-number { color: var(--c-blue); }
-.concept-c .compact-row.selected .compact-number { color: var(--c-orange); }
+.concept-c .compact-row.selected .compact-number { color: var(--c-gold); }
 .concept-c .c-aside {
-  background: var(--c-surface);
+  background: #fffdf7;
   border-color: var(--c-line);
 }
 .concept-c .c-aside-top,
 .concept-c .c-sku,
 .concept-c .c-aside-foot { color: var(--c-muted); }
-.concept-c .c-preview-symbol { background: var(--c-orange-tint); color: var(--c-orange); }
-.concept-c .c-side-number strong { color: var(--c-orange); }
+.concept-c .c-preview-symbol { background: var(--c-gold-bright); color: var(--c-ink); }
+.concept-c .c-side-number { margin: 17px 0 7px; padding: 15px 13px; border: 0; border-radius: 12px; background: var(--c-gold-tint); }
+.concept-c .c-side-number strong { color: var(--c-gold); }
 .concept-c .c-side-list strong { color: var(--c-ink); }
 .concept-c .button-outline {
-  background: #fff;
-  border-color: #e2b988;
-  color: var(--c-orange);
+  background: var(--c-blue-tint);
+  border-color: #95add7;
+  color: var(--c-blue);
 }
-.concept-c .button-outline:hover { background: var(--c-orange-tint); }
+.concept-c .button-outline:hover { background: #c9dcff; }
 .concept-c .button-quiet { color: var(--c-muted); }
 .concept-c .button-quiet:hover,
 .concept-c .icon-button:hover { background: var(--c-blue-tint); }
-.concept-c .ia-c-stack button[data-demo] { background: #eef4ff; }
-.concept-c .ia-c-stack button[data-demo]:nth-child(even) { background: #fff5e9; }
+.concept-c .ia-c-stack button[data-demo]:nth-child(odd) {
+  background: var(--c-blue);
+  border-color: var(--c-blue);
+  color: #fff;
+}
+.concept-c .ia-c-stack button[data-demo]:nth-child(odd):hover { background: var(--c-blue-hover); }
+.concept-c .ia-c-stack button[data-demo]:nth-child(even) {
+  background: var(--c-gold-tint);
+  border-color: #e7cc81;
+  color: var(--c-ink);
+}
+.concept-c .ia-c-stack button[data-demo]:nth-child(even):hover { background: var(--c-gold-bright); }
+.concept-c .ia-c .inventory-theme button.active { background: var(--c-blue); color: #fff; }
 
 /* Product detail and stock records. */
 .concept-c .back-link { color: var(--c-blue); }
@@ -174,11 +190,13 @@
 .concept-c .movement-heading span,
 .concept-c .warehouse-line span,
 .concept-c .movement-list>div>span:nth-child(2) small { color: var(--c-muted); }
-.concept-c .c-detail-center .product-emblem { background: var(--c-blue-tint); color: var(--c-blue); }
+.concept-c .c-detail-center .product-emblem { background: var(--c-gold-bright); color: var(--c-ink); }
 .concept-c .c-hero-number { border-color: var(--c-line); }
-.concept-c .c-hero-number strong { color: var(--c-orange); }
+.concept-c .c-hero-number strong { color: var(--c-gold); }
 .concept-c .c-hero-number span { color: var(--c-muted); }
 .concept-c .c-detail-center .detail-numbers>div { background: #eaf1ff; }
+.concept-c .c-detail-center .detail-numbers>div:nth-child(even) { background: var(--c-gold-tint); }
+.concept-c .detail-tabs button.active { border-color: var(--c-blue); color: var(--c-blue); }
 .concept-c .detail-numbers span { color: var(--c-muted); }
 .concept-c .detail-numbers strong { color: var(--c-ink); }
 .concept-c .warehouse-line,
@@ -196,6 +214,7 @@
 .concept-c .empty-state { color: var(--c-muted); }
 .concept-c .empty-state strong { color: var(--c-ink); }
 .concept-c .table-scroll { scrollbar-color: #9ab4dc transparent; }
+.concept-c .record-pagination button.active { background: var(--c-blue); color: #fff; }
 
 /* Transfer form remains in the right panel. */
 .concept-c .c-transfer-aside>p { color: var(--c-muted); }
@@ -206,7 +225,7 @@
   color: var(--c-ink);
 }
 .concept-c .transfer-form :is(input, textarea)::placeholder { color: var(--c-muted); }
-.concept-c .available-note { background: var(--c-blue-tint); }
+.concept-c .available-note { background: var(--c-gold-tint); }
 .concept-c .available-note span,
 .concept-c .available-note small { color: var(--c-muted); }
 .concept-c .available-note strong { color: var(--c-blue); }

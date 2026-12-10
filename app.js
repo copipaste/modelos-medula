@@ -378,7 +378,7 @@ function moduleNav(mode = 'full') {
   }).join('');
   const dashboard = `<span class="real-nav-dashboard real-nav-default-item" title="Dashboard">${icon('grid', 17)}<span>Dashboard</span></span>`;
   return `<div class="real-nav real-nav-${state.concept} ${compact ? 'real-nav-compact' : ''} ${state.moduleSearch.trim() ? 'has-search' : ''}" role="navigation" aria-label="Módulos de Medula ERP">
-    <div class="real-nav-heading"><strong>${{ a: 'MÓDULOS', b: 'Explorar Medula', c: 'ÁREAS', d: 'MÓDULOS', e: 'ÍNDICE DE MÓDULOS', f: 'CENTRO DE TRABAJO', g: 'MÓDULOS', h: 'SYS / NAV', i: 'ESPACIOS', j: 'RUTAS DE TRABAJO', k: 'MÓDULOS' }[state.concept]}</strong><small>41 módulos</small></div>
+    ${state.concept === 'c' ? '' : `<div class="real-nav-heading"><strong>${{ a: 'MÓDULOS', b: 'Explorar Medula', d: 'MÓDULOS', e: 'ÍNDICE DE MÓDULOS', f: 'CENTRO DE TRABAJO', g: 'MÓDULOS', h: 'SYS / NAV', i: 'ESPACIOS', j: 'RUTAS DE TRABAJO', k: 'MÓDULOS' }[state.concept]}</strong><small>41 módulos</small></div>`}
     <div class="real-nav-search-desktop">${searchInput}</div>
     <button class="real-nav-search-trigger" data-action="toggle-module-search" aria-label="Buscar módulo" title="Buscar módulo">${icon('search', 19)}</button>
     ${state.navSearchOpen ? `<div class="real-nav-search-popover">${searchInput}<div class="real-nav-search-results">${moduleSearchResults()}</div></div>` : ''}
