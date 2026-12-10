@@ -1,0 +1,302 @@
+/* D · Curva continua: a floating, rounded workspace for daily stock work. */
+.concept-d {
+  --d-ink: #193d48;
+  --d-muted: #526b76;
+  --d-primary: #205b68;
+  --d-primary-hover: #174754;
+  --d-soft: #e3f0f2;
+  --d-line: #cddde3;
+  --parity-bg: #fff;
+  --parity-fg: var(--d-ink);
+  --parity-muted: var(--d-muted);
+  --parity-line: var(--d-line);
+  --parity-active: #d5ece9;
+  --parity-accent: var(--d-primary);
+  --side-bg: #dcebf0;
+  --side-border: #c4d9e0;
+  --side-ink: #355563;
+  --side-active: #c5e3e1;
+  --side-accent: #174d58;
+  --real-flyout-bg: #e7f1f3;
+  --real-flyout-ink: #284c57;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  background: #eef4f6;
+  color: var(--d-ink);
+  accent-color: var(--d-primary);
+  caret-color: var(--d-primary);
+  overflow: visible;
+}
+.concept-d ::selection { background: #bde1dd; color: var(--d-ink); }
+.concept-d :is(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--d-primary);
+  outline-offset: 2px;
+}
+.concept-d :is(button, input, select, textarea, summary) { border-radius: 14px; }
+
+/* The sidebar is a complete rounded object, including its bottom corners. */
+.concept-d .lab-sidebar-d {
+  position: sticky;
+  top: 16px;
+  width: 248px;
+  flex: 0 0 248px;
+  height: max(520px, calc(100dvh - 170px));
+  min-height: 0;
+  padding: 20px 13px 17px;
+  border: 0;
+  border-radius: 28px;
+  box-shadow: 0 12px 30px #17475417;
+}
+#app.lab-bar-hidden .concept-d .lab-sidebar-d { height: calc(100dvh - 32px); }
+.concept-d .lab-sidebar-brand { padding: 8px 14px 25px; }
+.concept-d .lab-sidebar-brand img { width: 115px; }
+.concept-d .lab-sidebar-company {
+  margin-bottom: 19px;
+  padding: 12px;
+  background: #f5fafb;
+  border: 0;
+  border-radius: 18px;
+}
+.concept-d .lab-sidebar-avatar { width: 32px; height: 32px; flex-basis: 32px; border-radius: 12px; }
+.concept-d .lab-sidebar-user { border-color: #b9d2d8; }
+.concept-d .real-nav { --real-active-bg: #bde0dd; --real-active-ink: #164d58; }
+.concept-d .real-nav-d .real-nav-heading { color: #486872; }
+.concept-d .real-nav-search-field { background: #f4fafb; border: 1px solid #bbd1d8; border-radius: 999px; }
+.concept-d .real-nav-dashboard,
+.concept-d .real-nav-group-toggle,
+.concept-d .real-nav-item { border-radius: 14px; }
+.concept-d .real-nav-group-toggle.active-group { color: #164d58; }
+.concept-d .real-nav-group-toggle:hover,
+.concept-d .real-nav-dashboard:hover { background: #cbe2e6; }
+.concept-d .real-nav-group-items { border-color: #9fc7cc; }
+.concept-d .real-nav-item.current { background: #bde0dd; color: #164d58; }
+.concept-d .real-nav-group-items,
+.concept-d .real-nav-search-popover { border-radius: 18px; }
+
+/* A separate capsule connects the content without squaring off the sidebar. */
+.concept-d .d-work { flex: 1; min-width: 0; }
+.concept-d .d-top {
+  min-height: 59px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  margin-bottom: 13px;
+  background: #fff;
+  border-radius: 22px;
+  color: #365762;
+}
+.concept-d .d-top-path,
+.concept-d .d-top-company { display: inline-flex; align-items: center; gap: 9px; font-size: 11px; }
+.concept-d .d-top-path svg { color: var(--d-primary); }
+.concept-d .d-top-path b { color: #93aab3; padding: 0 5px; }
+.concept-d .d-top-company b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #d6eeeb; color: #174d58; font-size: 10px; }
+.concept-d .inventory-nav-d {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  margin-bottom: 5px;
+  padding: 9px 12px 9px 18px;
+  background: #fff;
+  border: 0;
+  border-radius: 22px;
+}
+.concept-d .inventory-d-label { flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--d-line); padding-right: 15px; }
+.concept-d .inventory-d-label strong { font-size: 11px; }
+.concept-d .inventory-d-label span { font-size: 9px; color: var(--d-muted); }
+.concept-d .inventory-d-pills { display: flex; min-width: 0; gap: 6px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #9bbfc7 transparent; }
+.concept-d .inventory-d-pills button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 13px;
+  background: #eef5f6;
+  border: 0;
+  border-radius: 999px;
+  color: #365b66;
+  font-size: 10px;
+  font-weight: 700;
+}
+.concept-d .inventory-d-pills button.active { background: var(--d-primary); color: #fff; }
+.concept-d .inventory-d-pills button:hover:not(.active) { background: #d8e9ec; }
+
+.concept-d .d-main { max-width: 1570px; margin: auto; padding: 30px 12px 60px; }
+.concept-d .d-lead,
+.concept-d .d-page-return { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.concept-d .d-lead { margin-bottom: 22px; }
+.concept-d .d-lead h1 { font-size: clamp(27px, 2.8vw, 39px); line-height: 1.2; margin: 0 0 7px; color: var(--d-ink); }
+.concept-d .d-lead p,
+.concept-d .d-transfer-card>p { max-width: 64ch; margin: 0; color: var(--d-muted); font-size: 12px; line-height: 1.55; }
+.concept-d .button-primary { border: 0; border-radius: 999px; background: var(--d-primary); color: #fff; padding: 11px 20px; }
+.concept-d .button-primary:hover { background: var(--d-primary-hover); }
+.concept-d .button-outline { border: 1px solid #accbd1; border-radius: 999px; background: #fff; color: var(--d-primary); }
+.concept-d .button-outline:hover { background: var(--d-soft); }
+.concept-d .button-quiet { color: var(--d-muted); border-radius: 999px; }
+.concept-d .button-quiet:hover,
+.concept-d .icon-button:hover { background: var(--d-soft); }
+.concept-d .back-link { color: var(--d-primary); border-radius: 999px; }
+.concept-d .text-button { color: var(--d-primary); }
+.concept-d .metric-band { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin: 0 0 22px; background: transparent; border: 0; border-radius: 0; overflow: visible; }
+.concept-d .metric-band>div { min-width: 0; padding: 17px 19px; background: #fff; border: 0; border-radius: 20px; }
+.concept-d .metric-band>div:nth-child(2) { background: #dcefeb; }
+.concept-d .metric-band span { color: var(--d-muted); }
+.concept-d .metric-band strong { color: var(--d-ink); }
+.concept-d .metric-band>div:nth-child(2) strong { color: #17525c; }
+
+/* Stock is a soft ledger: the table remains complete but each row has rounded ends. */
+.concept-d .d-stock-layout { display: grid; grid-template-columns: minmax(0,1fr) 250px; gap: 13px; align-items: start; }
+.concept-d .d-records,
+.concept-d .d-tools,
+.concept-d .d-detail-card,
+.concept-d .d-detail-aside,
+.concept-d .d-transfer-card,
+.concept-d .d-transfer-aside { min-width: 0; border-radius: 26px; }
+.concept-d .d-records { background: #e3edf0; overflow: hidden; }
+.concept-d .d-records-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 19px 18px 7px; }
+.concept-d .d-records-head h2 { margin: 0 0 3px; font-size: 17px; }
+.concept-d .d-records-head p { margin: 0; color: var(--d-muted); font-size: 10px; }
+.concept-d .d-filters { padding: 3px 15px 7px; }
+.concept-d .search-field { border: 1px solid #b7cdd3; border-radius: 999px; background: #fff; color: var(--d-ink); }
+.concept-d .search-field:focus-within { border-color: var(--d-primary); box-shadow: 0 0 0 3px #205b6822; }
+.concept-d .search-field input::placeholder { color: var(--d-muted); }
+.concept-d .filter-pill { border-radius: 999px; color: #3e626c; }
+.concept-d .filter-pill:hover { background: #d0e5e7; }
+.concept-d .filter-pill.active { background: var(--d-primary); color: #fff; }
+.concept-d .record-tools { padding: 8px 18px; border: 0; }
+.concept-d .record-warehouse-filter { border-color: #b7cdd3; border-radius: 999px; }
+.concept-d .record-location { border-color: #c5d9de; border-radius: 12px; }
+.concept-d .record-location:focus-visible { border-color: var(--d-primary); }
+.concept-d .table-scroll { padding: 0 12px; scrollbar-color: #8eb1b9 transparent; }
+.concept-d .stock-table { border-collapse: separate; border-spacing: 0 7px; }
+.concept-d .stock-table thead { background: transparent; }
+.concept-d .stock-table th { padding: 8px 14px; background: transparent; border: 0; color: #536b75; }
+.concept-d .stock-table td { padding: 12px 14px; background: #fff; border: 0; color: #3e5b66; }
+.concept-d .stock-table tbody tr:hover td { background: #f8fcfb; }
+.concept-d .stock-table tbody td:first-child { border-radius: 15px 0 0 15px; }
+.concept-d .stock-table tbody td:last-child { border-radius: 0 15px 15px 0; }
+.concept-d .product-link { color: var(--d-ink); }
+.concept-d .product-link small { color: var(--d-muted); }
+.concept-d .product-symbol { border-radius: 13px; background: #dcefeb; color: var(--d-primary); }
+.concept-d .row-arrow { border-radius: 50%; color: var(--d-primary); }
+.concept-d .row-arrow:hover { background: var(--d-soft); }
+.concept-d .record-pagination { border: 0; padding: 11px 18px 18px; }
+.concept-d .record-pagination button { border-radius: 999px; }
+.concept-d .record-pagination button.active { background: var(--d-primary); color: #fff; }
+.concept-d .empty-state { color: var(--d-muted); }
+.concept-d .empty-state strong { color: var(--d-ink); }
+
+.concept-d .d-tools { background: #fff; padding: 19px; }
+.concept-d .ia-d { margin: 0; }
+.concept-d .ia-d .ia-heading { margin-bottom: 15px; }
+.concept-d .ia-d-stack { display: grid; gap: 7px; }
+.concept-d .ia-d-stack button[data-demo] { width: 100%; justify-content: flex-start; min-height: 43px; background: #eaf3f4; border: 0; border-radius: 999px; padding: 9px 12px; }
+.concept-d .ia-d-stack button[data-demo]:hover { background: #d1e7e6; border: 0; }
+.concept-d .ia-d-stack button[data-demo] svg { color: var(--d-primary); }
+.concept-d .ia-d .inventory-theme { margin-top: 18px; width: 100%; justify-content: space-between; border: 0; border-radius: 999px; background: #eaf3f4; }
+.concept-d .ia-d .inventory-theme button { flex: 1; border-radius: 999px; }
+.concept-d .ia-d .inventory-theme button.active { background: var(--d-primary); color: #fff; }
+
+/* Product and transfer are full pages with the same rounded vocabulary. */
+.concept-d .d-page-return { margin-bottom: 18px; }
+.concept-d .d-detail-layout { display: grid; grid-template-columns: minmax(0,1fr) 270px; gap: 13px; align-items: start; }
+.concept-d .d-detail-card,
+.concept-d .d-detail-aside,
+.concept-d .d-transfer-card,
+.concept-d .d-transfer-aside { background: #fff; padding: 27px; }
+.concept-d .product-emblem { border-radius: 18px; background: #dbefec; color: var(--d-primary); }
+.concept-d .product-heading h2,
+.concept-d .warehouse-heading strong,
+.concept-d .movement-heading strong,
+.concept-d .warehouse-line strong,
+.concept-d .movement-list b,
+.concept-d .movement-list>div>span:nth-child(2) strong { color: var(--d-ink); }
+.concept-d .product-sku,
+.concept-d .detail-numbers span,
+.concept-d .warehouse-heading span,
+.concept-d .movement-heading span,
+.concept-d .warehouse-line span,
+.concept-d .movement-list>div>span:nth-child(2) small { color: var(--d-muted); }
+.concept-d .detail-tabs button { border-radius: 999px; padding: 9px 14px; margin-bottom: 7px; }
+.concept-d .detail-tabs button.active { border-color: transparent; background: var(--d-primary); color: #fff; }
+.concept-d .detail-numbers>div { border-radius: 18px; background: #eaf3f4; }
+.concept-d .detail-numbers strong { color: var(--d-ink); }
+.concept-d .warehouse-line,
+.concept-d .movement-list>div:not(.movement-heading) { border-color: #d9e7e9; }
+.concept-d .movement-icon { border-radius: 12px; background: #e2efed; color: var(--d-primary); }
+.concept-d .d-detail-aside>span,
+.concept-d .d-transfer-aside>span { display: block; color: var(--d-muted); font-size: 11px; }
+.concept-d .d-detail-aside>strong { display: block; color: var(--d-primary); font: 800 55px/1.1 Manrope,sans-serif; margin: 8px 0 7px; }
+.concept-d .d-detail-aside p,
+.concept-d .d-transfer-aside p { color: var(--d-muted); font-size: 11px; line-height: 1.6; }
+.concept-d .d-aside-divider { border-top: 1px solid var(--d-line); margin: 22px 0; }
+.concept-d .d-detail-aside>b { display: block; margin: 4px 0 15px; font-size: 12px; }
+.concept-d .d-detail-aside .button-outline { width: 100%; margin-top: 6px; }
+.concept-d .d-transfer-layout { display: grid; grid-template-columns: minmax(0,750px) minmax(240px,290px); gap: 13px; align-items: start; }
+.concept-d .d-transfer-card h1 { margin: 0 0 7px; font-size: 28px; }
+.concept-d .d-transfer-card>p { margin-bottom: 26px; }
+.concept-d .transfer-form label { color: var(--d-ink); }
+.concept-d .transfer-form :is(select,input,textarea) { border-color: #b7cdd3; border-radius: 15px; background: #f8fbfb; color: var(--d-ink); }
+.concept-d .transfer-form :is(input,textarea)::placeholder { color: var(--d-muted); }
+.concept-d .available-note { border-radius: 17px; background: #dcefeb; }
+.concept-d .available-note span,
+.concept-d .available-note small { color: #48646b; }
+.concept-d .available-note strong { color: #174e59; }
+.concept-d .demo-disclaimer,
+.concept-d .success-state p { color: var(--d-muted); }
+.concept-d .success-icon { background: #dcefeb; color: var(--d-primary); }
+.concept-d .d-transfer-aside h2 { margin: 7px 0 11px; font-size: 18px; line-height: 1.35; }
+.concept-d .d-transfer-available { display: flex; flex-direction: column; gap: 2px; margin: 20px 0 14px; padding: 15px 18px; border-radius: 18px; background: #e7f3f3; }
+.concept-d .d-transfer-available strong { color: var(--d-primary); font: 800 30px/1 Manrope,sans-serif; }
+.concept-d .d-transfer-available small { color: var(--d-muted); font-size: 10px; }
+.concept-d ~ .demo-toast { border-radius: 18px; background: #205b68; }
+
+@media (max-width: 1200px) {
+  .concept-d .d-stock-layout { grid-template-columns: 1fr; }
+  .concept-d .d-tools { order: -1; }
+  .concept-d .ia-d-stack { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .concept-d .ia-d-stack button[data-demo] { white-space: normal; }
+}
+@media (max-width: 900px) {
+  .concept-d .lab-sidebar-d { width: 64px; flex-basis: 64px; padding: 13px 7px; border-radius: 22px; }
+  .concept-d .lab-sidebar-brand img { width: 30px; }
+  .concept-d .d-detail-layout,
+  .concept-d .d-transfer-layout { grid-template-columns: 1fr; }
+  .concept-d .d-detail-aside { display: none; }
+  .concept-d .d-transfer-aside { order: -1; }
+  .concept-d .metric-band { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 650px) {
+  .concept-d { gap: 9px; padding: 9px; }
+  .concept-d .lab-sidebar-d { top: 9px; width: 52px; flex-basis: 52px; height: max(430px,calc(100dvh - 160px)); padding: 9px 4px; border-radius: 19px; }
+  #app.lab-bar-hidden .concept-d .lab-sidebar-d { height: calc(100dvh - 18px); }
+  .concept-d .lab-sidebar-brand { padding: 6px 7px 17px; }
+  .concept-d .d-top { min-height: 50px; padding: 8px 12px; border-radius: 17px; }
+  .concept-d .d-top-company>span { display: none; }
+  .concept-d .d-top-path { font-size: 10px; }
+  .concept-d .inventory-nav-d { padding: 7px; border-radius: 17px; }
+  .concept-d .inventory-d-label { display: none; }
+  .concept-d .inventory-d-pills button { min-height: 40px; }
+  .concept-d .d-main { padding: 23px 0 45px; }
+  .concept-d .d-lead,
+  .concept-d .d-page-return { align-items: flex-start; flex-direction: column; }
+  .concept-d .d-lead .button-primary { width: 100%; }
+  .concept-d .d-records-head { align-items: stretch; flex-direction: column; }
+  .concept-d .d-records-head .search-field { width: 100%; min-width: 0; }
+  .concept-d .d-filters { overflow-x: auto; }
+  .concept-d .d-filters .filter-list { flex-wrap: nowrap; }
+  .concept-d .ia-d-stack { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .concept-d .ia-d-stack button[data-demo] { font-size: 10px; }
+  .concept-d .d-detail-card,
+  .concept-d .d-transfer-card,
+  .concept-d .d-transfer-aside { padding: 19px; border-radius: 22px; }
+  .concept-d .detail-numbers { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .concept-d .form-pair { grid-template-columns: 1fr; }
+  .concept-d .form-actions { flex-wrap: wrap; }
+  .concept-d .form-actions .button-primary { flex: 1; }
+}

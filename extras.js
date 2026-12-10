@@ -6,6 +6,19 @@ export function renderExtra(key, view, ui) {
   const form = () => state.submitted ? transferSuccess() : transferFields();
   const back = `<button class="back-link" data-view="stock">${icon('back', 16)} Volver a stock</button>`;
 
+  function renderD() {
+    const header = `<header class="d-top"><div class="d-top-path">${icon('boxes', 18)}<span>Inventario <b>/</b> ${view === 'transfer' ? 'Traspasos' : 'Stock'}</span></div><div class="d-top-company"><span>Autopartes Méndez</span><b>AM</b></div></header>`;
+    let content;
+    if (view === 'stock') {
+      content = `<div class="d-lead"><div><h1>Stock a tu alcance.</h1><p>Consulta las existencias de cada sede y continúa con la siguiente acción.</p></div><button class="button-primary" data-view="transfer">${icon('plus', 17)} Nuevo traspaso</button></div>${metricBand('metric-d')}<div class="d-stock-layout"><section class="d-records"><div class="d-records-head"><div><h2>Existencias</h2><p>Productos y almacenes, en una sola lista.</p></div>${searchControl('Buscar producto, SKU o ubicación')}</div><div class="d-filters">${filterControls()}</div>${stockTable('table-d')}</section><aside class="d-tools">${inventoryActions('d')}</aside></div>`;
+    } else if (view === 'detail') {
+      content = `<div class="d-page-return">${back}<button class="button-primary" data-view="transfer">Traspasar unidades ${icon('arrow', 17)}</button></div><div class="d-detail-layout"><section class="d-detail-card">${productHeading(product)}${detailTabs()}${detailNumbers(product)}${warehouseBreakdown(product)}${movementList()}</section><aside class="d-detail-aside"><span>Disponible en total</span><strong>${number(available(product))}</strong><p>Unidades listas para operar entre los tres almacenes.</p><div class="d-aside-divider"></div><span>Referencia</span><b>${product.sku}</b><span>Ubicación central</span><b>${product.location}</b><button class="button-outline" data-view="stock">Volver a existencias</button></aside></div>`;
+    } else {
+      content = `<div class="d-page-return">${back}</div><div class="d-transfer-layout"><section class="d-transfer-card"><h1>Nuevo traspaso</h1><p>Elige el producto, las sedes y la cantidad del movimiento.</p>${form()}</section><aside class="d-transfer-aside"><span>Antes de confirmar</span><h2>${transferProduct?.name ?? 'Selecciona un producto'}</h2>${transferProduct ? status(transferProduct) : ''}<div class="d-transfer-available"><strong>${number(selectedAvailable())}</strong><small>disponibles en el origen</small></div><p>Esta propuesta muestra un flujo de página completa. La confirmación solo simula el movimiento.</p></aside></div>`;
+    }
+    return `<div class="concept concept-d">${sharedSidebar('d')}<div class="d-work">${header}${inventoryChrome()}<main class="d-main">${content}</main></div></div>`;
+  }
+
   function eRail() {
     const rows = scopedRecords();
     const filters = [
@@ -106,5 +119,5 @@ export function renderExtra(key, view, ui) {
     return `<div class="concept concept-j">${sharedSidebar('j')}<div class="side-work">${header}${inventoryChrome()}<main class="j-main">${content}</main></div></div>`;
   }
 
-  return ({ e: renderE, f: renderF, g: renderG, h: renderH, i: renderI, j: renderJ })[key]();
+  return ({ d: renderD, e: renderE, f: renderF, g: renderG, h: renderH, i: renderI, j: renderJ })[key]();
 }

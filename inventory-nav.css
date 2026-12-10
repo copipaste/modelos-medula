@@ -1,4 +1,4 @@
-/* Nine ways to navigate the same Inventory sections. */
+/* Ten ways to navigate the same Inventory sections. */
 .inventory-chrome button{cursor:pointer}
 .inventory-chrome button:focus-visible,.inventory-chrome summary:focus-visible{outline:2px solid var(--parity-accent);outline-offset:2px}
 .inventory-chrome button svg{flex:0 0 auto}

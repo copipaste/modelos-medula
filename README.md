@@ -1,8 +1,8 @@
 # Medula ERP · Laboratorio de diseño
 
-Proyecto independiente para compartir las propuestas de interfaz de Inventario. Incluye nueve direcciones (A–C y E–J) con tres vistas cada una: Stock, Producto y Traspaso. Usa datos de ejemplo; no requiere iniciar sesión ni conectarse al backend. Los traspasos son simulados.
+Proyecto independiente para compartir las propuestas de interfaz de Inventario. Incluye diez direcciones (A–J) con tres vistas cada una: Stock, Producto y Traspaso. Usa datos de ejemplo; no requiere iniciar sesión ni conectarse al backend. Los traspasos son simulados.
 
-Los nueve sidebars muestran el catálogo completo de Medula ERP: Dashboard y 41 módulos agrupados como en la navegación actual. Los grupos se despliegan y los módulos se pueden buscar. Solo **Inventario & Almacenes** abre vistas del prototipo; los demás aparecen para comparar el diseño. En la aplicación real, el plan, los módulos habilitados y los permisos determinan cuáles se muestran a cada usuario. Este catálogo es una copia estática; si la navegación del producto cambia, actualiza `modules.js` y vuelve a desplegar.
+Los diez sidebars muestran el catálogo completo de Medula ERP: Dashboard y 41 módulos agrupados como en la navegación actual. Los grupos se despliegan y los módulos se pueden buscar. Solo **Inventario & Almacenes** abre vistas del prototipo; los demás aparecen para comparar el diseño. En la aplicación real, el plan, los módulos habilitados y los permisos determinan cuáles se muestran a cada usuario. Este catálogo es una copia estática; si la navegación del producto cambia, actualiza `modules.js` y vuelve a desplegar.
 
 Las tres vistas ya representan las acciones, campos y datos principales del Inventario actual con ejemplos por almacén. Las acciones fuera de estos tres recorridos muestran un aviso de maqueta. La [revisión de fidelidad](REVISION_PARIDAD.md) enumera las diferencias con la aplicación actual.
 
@@ -39,6 +39,7 @@ Para ver una propuesta a pantalla completa, pulsa **Ocultar barra** en el compar
 | A | Mesa de control | Acordeón clásico | Pestañas subrayadas | Barra de herramientas bajo la cabecera |
 | B | Flujo abierto | Directorio editorial abierto | Botones redondeados en varias filas | Tarjetas antes de las métricas |
 | C | Contexto continuo | Rail de iconos y panel flotante | Selector desplegable | Panel derecho junto al producto |
+| D | Curva continua | Sidebar flotante redondeado | Cápsulas desplazables | Herramientas junto a la lista |
 | E | Libro de stock | Índice numerado | Índice vertical en el área de trabajo | Barra dentro del libro, sobre la tabla |
 | F | Radar de alertas | Áreas en tarjetas | Tres grupos por tarea | Tarjetas de resolución antes del tablero |
 | G | Mapa de almacenes | Ramas compactas | Cuadrícula desplegable en el sidebar | Lista en el sidebar bajo las sedes |

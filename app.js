@@ -38,6 +38,7 @@ const concepts = {
   a: { name: 'Mesa de control', caption: 'Navegación lateral · detalle en panel · traspaso en modal', short: 'Familiar y directa' },
   b: { name: 'Flujo abierto', caption: 'Sidebar izquierdo · detalle y traspaso en páginas completas', short: 'Espacio para decidir' },
   c: { name: 'Contexto continuo', caption: 'Rail compacto · lista y contexto visibles · acciones a la derecha', short: 'Todo a la vista' },
+  d: { name: 'Curva continua', caption: 'Sidebar flotante redondeado · componentes suaves · páginas completas', short: 'Todo con bordes suaves' },
   e: { name: 'Libro de stock', caption: 'Navegación y filtros a la izquierda · tabla densa', short: 'Datos de trabajo' },
   f: { name: 'Radar de alertas', caption: 'Sidebar izquierdo · productos agrupados por estado', short: 'Ver el riesgo' },
   g: { name: 'Mapa de almacenes', caption: 'Navegación y sedes a la izquierda · comparación', short: 'Ubicación primero' },
@@ -50,6 +51,7 @@ const navDefaults = {
   a: ['operations', 'system'],
   b: ['commercial', 'operations', 'finance', 'intelligence', 'system'],
   c: [],
+  d: ['operations'],
   e: ['operations'],
   f: ['operations'],
   g: ['operations'],
@@ -179,7 +181,7 @@ function setView(view) {
 
 function controlBar() {
   return `<header class="lab-bar">
-    <div class="lab-top"><div class="lab-identity"><span class="lab-mark">M</span><div><strong>Medula · exploración de interfaz</strong><span>9 direcciones / 3 vistas cada una · datos de ejemplo</span></div></div>
+    <div class="lab-top"><div class="lab-identity"><span class="lab-mark">M</span><div><strong>Medula · exploración de interfaz</strong><span>10 direcciones / 3 vistas cada una · datos de ejemplo</span></div></div>
     <div class="lab-group views" role="group" aria-label="Elegir vista">
       ${[['stock', 'Stock'], ['detail', 'Producto'], ['transfer', 'Traspaso']].map(([key, label]) => `<button class="lab-view ${state.view === key ? 'active' : ''}" data-view="${key}" aria-pressed="${state.view === key}">${label}</button>`).join('')}
     </div><div class="lab-note"><strong>${concepts[state.concept].short}</strong><span>${concepts[state.concept].caption}</span></div>
@@ -213,6 +215,7 @@ function inventoryChrome() {
     a: `<div class="inventory-module-tabs" role="tablist" aria-label="Pestañas de Inventario">${all(false, true)}</div>`,
     b: `<div class="inventory-b-heading"><strong>Inventario</strong><span>Elige una sección</span></div><div class="inventory-b-pills">${all()}</div>`,
     c: `<details class="inventory-c-selector"><summary><span>Sección actual <strong>Stock</strong></span>${icon('down', 17)}</summary><div class="inventory-c-menu">${all(true)}</div></details>`,
+    d: `<div class="inventory-d-label"><strong>Inventario</strong><span>Secciones</span></div><div class="inventory-d-pills">${all(true)}</div>`,
     e: `<strong class="inventory-e-label">ÍNDICE DE INVENTARIO</strong><div class="inventory-e-list">${sections.map((section, index) => `<div><small>${String(index + 1).padStart(2, '0')}</small>${item(section)}</div>`).join('')}</div>`,
     f: `<div class="inventory-f-groups">${group('Consultar', ['Stock', 'Kardex', 'Valorización'])}${group('Operar', ['Movimientos', 'Transferencias', 'Ajustes'])}${group('Supervisar', ['Conteos', 'Almacenes', 'Alertas'])}</div>`,
     g: `<details class="inventory-g-selector"><summary>${icon('grid', 17)}<span>Secciones de Inventario</span>${icon('down', 14)}</summary><div class="inventory-g-grid">${all(true)}</div></details>`,
@@ -234,6 +237,7 @@ function inventoryActions(layout) {
     a: `<div class="ia-heading"><strong>Herramientas de stock</strong>${theme}</div><div class="ia-a-buttons">${exportButton}${alertButton}<span class="ia-divider"></span>${adjustButton}${countButton}</div>`,
     b: `<div class="ia-heading"><div><strong>Acciones rápidas</strong><small>Desde la lista de existencias</small></div>${theme}</div><div class="ia-b-grid">${alertButton}${countButton}${adjustButton}${exportButton}</div>`,
     c: `<div class="ia-heading"><strong>Operar con el stock</strong></div><div class="ia-c-stack">${adjustButton}${countButton}${alertButton}${exportButton}</div>${theme}`,
+    d: `<div class="ia-heading"><div><strong>Herramientas</strong><small>Acciones de stock</small></div></div><div class="ia-d-stack">${exportButton}${alertButton}${adjustButton}${countButton}</div>${theme}`,
     e: `<div class="ia-e-start"><strong>Operaciones del libro</strong>${exportButton}</div><div class="ia-e-end">${alertButton}${adjustButton}${countButton}${theme}</div>`,
     f: `<div class="ia-heading"><div><strong>Acciones para resolver</strong><small>Parte de una incidencia y continúa con el stock</small></div>${theme}</div><div class="ia-f-grid">${alertButton}${adjustButton}${countButton}${exportButton}</div>`,
     g: `<strong class="ia-g-title">ACCIONES DE ALMACÉN</strong><div class="ia-g-stack">${adjustButton}${countButton}${alertButton}${exportButton}</div>${theme}`,
@@ -370,7 +374,7 @@ function moduleNav(mode = 'full') {
   }).join('');
   const dashboard = `<span class="real-nav-dashboard real-nav-default-item" title="Dashboard">${icon('grid', 17)}<span>Dashboard</span></span>`;
   return `<div class="real-nav real-nav-${state.concept} ${compact ? 'real-nav-compact' : ''} ${state.moduleSearch.trim() ? 'has-search' : ''}" role="navigation" aria-label="Módulos de Medula ERP">
-    <div class="real-nav-heading"><strong>${{ a: 'MÓDULOS', b: 'Explorar Medula', c: 'ÁREAS', e: 'ÍNDICE DE MÓDULOS', f: 'CENTRO DE TRABAJO', g: 'MÓDULOS', h: 'SYS / NAV', i: 'ESPACIOS', j: 'RUTAS DE TRABAJO' }[state.concept]}</strong><small>41 módulos</small></div>
+    <div class="real-nav-heading"><strong>${{ a: 'MÓDULOS', b: 'Explorar Medula', c: 'ÁREAS', d: 'MÓDULOS', e: 'ÍNDICE DE MÓDULOS', f: 'CENTRO DE TRABAJO', g: 'MÓDULOS', h: 'SYS / NAV', i: 'ESPACIOS', j: 'RUTAS DE TRABAJO' }[state.concept]}</strong><small>41 módulos</small></div>
     <div class="real-nav-search-desktop">${searchInput}</div>
     <button class="real-nav-search-trigger" data-action="toggle-module-search" aria-label="Buscar módulo" title="Buscar módulo">${icon('search', 19)}</button>
     ${state.navSearchOpen ? `<div class="real-nav-search-popover">${searchInput}<div class="real-nav-search-results">${moduleSearchResults()}</div></div>` : ''}
