@@ -10,11 +10,13 @@
   --b-violet: #6332a4;
   --b-violet-tint: #ece6fa;
   --b-blue-tint: #e8edff;
-  --side-bg: #f1f0ff;
-  --side-border: #dbd8f2;
-  --side-ink: #3b4773;
-  --side-active: #e5def8;
-  --side-accent: #552895;
+  --side-bg: #352451;
+  --side-border: #715589;
+  --side-ink: #f0e9f8;
+  --side-active: #7347a8;
+  --side-accent: #fff;
+  --real-flyout-bg: #3d2a5c;
+  --real-flyout-ink: #f0e9f8;
   --parity-bg: var(--b-surface);
   --parity-fg: var(--b-ink);
   --parity-muted: var(--b-muted);
@@ -33,17 +35,34 @@
   outline-offset: 2px;
 }
 
-/* Open editorial sidebar. */
-.concept-b .lab-sidebar { background: var(--side-bg); border-color: var(--side-border); }
-.concept-b .lab-sidebar-company { background: #faf9ff; }
+/* Open editorial sidebar with a deeper violet than the work area. */
+.concept-b .lab-sidebar {
+  background: linear-gradient(165deg, #40275f 0%, var(--side-bg) 42%, #2b203f 100%);
+  border-color: var(--side-border);
+  box-shadow: 8px 0 28px #281d3c1f;
+}
+.concept-b .lab-sidebar-brand img { filter: brightness(0) invert(1); }
+.concept-b .lab-sidebar-company { background: #493365; border-color: #765a8e; }
+.concept-b .lab-sidebar-company strong,
+.concept-b .lab-sidebar-user strong { color: #fff; }
+.concept-b .lab-sidebar-company small,
+.concept-b .lab-sidebar-user small { color: #dac8e8; opacity: 1; }
+.concept-b .lab-sidebar-avatar { background: #e3c6fb; color: #352451; }
+.concept-b .real-nav-search-field { background: #493365; border-color: #82699a; }
+.concept-b .real-nav-search-field input::placeholder { color: #d8c7e9; opacity: 1; }
+.concept-b .real-nav-search-field:focus-within { outline-color: #e3c6fb; }
+.concept-b .lab-sidebar :is(button, input):focus-visible { outline-color: #e3c6fb; }
+.concept-b .real-nav-dashboard:hover,
+.concept-b .real-nav-group-toggle:hover { background: #51366f; }
 .concept-b .real-nav {
-  --real-active-bg: var(--b-violet-tint);
-  --real-active-ink: var(--b-violet);
+  --real-active-bg: var(--side-active);
+  --real-active-ink: #fff;
 }
 .concept-b .real-nav-b .real-nav-heading strong,
-.concept-b .real-nav-group-toggle.active-group { color: var(--b-violet); }
+.concept-b .real-nav-group-toggle.active-group { color: #e3c6fb; }
 .concept-b .real-nav-b .real-nav-item.current {
-  background: var(--b-violet-tint);
+  background: var(--side-active);
+  color: #fff;
   border-left: 0;
   border-radius: 4px;
   padding-left: 13px;

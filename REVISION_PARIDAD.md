@@ -23,7 +23,7 @@ Actualizado el 10 de diciembre de 2026. La referencia es la implementación actu
 - Las pestañas fuera de Stock, las acciones Exportar CSV / Alertas / Ajuste / Conteo y el selector de tema están maquetados para evaluar su presencia y ubicación. Al pulsarlos se informa que son parte de la maqueta.
 - No se reproducen estados de carga ni errores de red porque el laboratorio no consulta al backend.
 - Los nombres y grupos de los 41 módulos del sidebar son una copia estática de la navegación actual. Los módulos ajenos a Inventario no tienen vistas en este laboratorio.
-- Los once sidebars conservan esos 41 módulos y la búsqueda, pero cambian la jerarquía visual: acordeón, directorio abierto, rail de iconos, superficie flotante clara, índice numerado, tarjetas, ramas, consola, paneles, línea de pasos y superficie flotante oscura.
+- Los once sidebars conservan esos 41 módulos y la búsqueda, pero cambian la jerarquía visual: acordeón, directorio oscuro abierto, rail de iconos, superficie flotante clara, índice numerado, tarjetas, ramas, consola, paneles, línea de pasos y superficie flotante oscura.
 - Las propuestas siguen variando en la estructura de Stock, la posición del contexto, el tipo de detalle y la disposición del traspaso; los campos de negocio necesarios están presentes en las tres vistas.
 
 ## Fuentes comparadas

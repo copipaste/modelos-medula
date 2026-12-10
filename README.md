@@ -37,7 +37,7 @@ Para ver una propuesta a pantalla completa, pulsa **Ocultar barra** en el compar
 | Letra | Propuesta | Sidebar de módulos | Secciones de Inventario | Acciones de Stock |
 | --- | --- | --- | --- | --- |
 | A | Mesa de control | Acordeón clásico | Pestañas subrayadas | Barra de herramientas bajo la cabecera |
-| B | Flujo abierto | Directorio editorial abierto | Botones redondeados en varias filas | Tarjetas antes de las métricas |
+| B | Flujo abierto | Directorio editorial oscuro y abierto | Botones redondeados en varias filas | Tarjetas antes de las métricas |
 | C | Contexto continuo | Rail de iconos y panel flotante | Selector desplegable | Panel derecho junto al producto |
 | D | Curva continua | Sidebar flotante redondeado | Cápsulas desplazables | Herramientas junto a la lista |
 | E | Libro de stock | Índice numerado | Índice vertical en el área de trabajo | Barra dentro del libro, sobre la tabla |
