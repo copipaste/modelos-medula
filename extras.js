@@ -119,5 +119,20 @@ export function renderExtra(key, view, ui) {
     return `<div class="concept concept-j">${sharedSidebar('j')}<div class="side-work">${header}${inventoryChrome()}<main class="j-main">${content}</main></div></div>`;
   }
 
-  return ({ d: renderD, e: renderE, f: renderF, g: renderG, h: renderH, i: renderI, j: renderJ })[key]();
+  function renderK() {
+    const header = `<header class="k-top"><div>${icon('grid', 17)}<span>Inventario / ${view === 'transfer' ? 'Traspasos' : 'Stock'}</span></div><div class="k-company">Autopartes Méndez <b>AM</b></div></header>`;
+    const warehouseName = { central: 'Almacén central', norte: 'Sucursal Norte', taller: 'Taller' };
+    let content;
+    if (view === 'stock') {
+      const items = filteredProducts();
+      content = `<div class="k-lead"><div><h1>Inventario bajo control.</h1><p>Encuentra una referencia, revisa su disponibilidad y decide el siguiente movimiento.</p></div><button class="button-primary" data-view="transfer">Transferir Stock ${icon('arrow', 17)}</button></div>${metricBand('metric-k')}${inventoryActions('k')}<section class="k-products"><div class="k-products-head"><div><h2>Productos</h2><span>${items.length} referencias en este filtro</span></div>${searchControl('Nombre, SKU o ubicación')}</div><div class="k-filters">${filterControls()}</div><div class="k-product-list">${items.length ? items.map((item) => `<button class="k-product" data-product="${item.id}"><span class="k-product-icon">${icon('boxes', 20)}</span><span class="k-product-copy"><strong>${item.name}</strong><small>${item.sku} · ${item.category}</small></span><span class="k-product-count"><strong>${number(available(item))}</strong><small>disponibles</small></span>${status(item)}${icon('chevron', 17)}</button>`).join('') : emptyState()}</div></section>${stockRecordPanel()}`;
+    } else if (view === 'detail') {
+      content = `<div class="k-page-return">${back}<button class="button-primary" data-view="transfer">Preparar traspaso ${icon('arrow', 17)}</button></div><div class="k-detail"><section class="k-detail-main">${productHeading(product)}${detailTabs()}${detailNumbers(product)}${warehouseBreakdown(product)}${movementList()}</section><aside class="k-detail-aside"><span>Disponible en la empresa</span><strong>${number(available(product))}</strong><p>Unidades que puedes consultar por almacén antes de mover stock.</p><div><span>SKU</span><b>${product.sku}</b></div><div><span>Ubicación central</span><b>${product.location}</b></div><button class="button-outline" data-view="stock">Volver a la lista</button></aside></div>`;
+    } else {
+      content = `<div class="k-page-return">${back}</div><section class="k-transfer"><div class="k-transfer-head"><h1>Preparar traspaso</h1><p>Completa los datos del movimiento. La confirmación será una simulación.</p></div><div class="k-route"><span><small>Origen</small><strong>${warehouseName[state.from]}</strong></span><span class="k-route-arrow">${icon('arrow', 20)}</span><span><small>Destino</small><strong>${warehouseName[state.to]}</strong></span></div>${form()}</section>`;
+    }
+    return `<div class="concept concept-k">${sharedSidebar('k')}<div class="k-work">${header}${inventoryChrome()}<main class="k-main">${content}</main></div></div>`;
+  }
+
+  return ({ d: renderD, e: renderE, f: renderF, g: renderG, h: renderH, i: renderI, j: renderJ, k: renderK })[key]();
 }

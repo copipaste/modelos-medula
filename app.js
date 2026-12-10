@@ -45,6 +45,7 @@ const concepts = {
   h: { name: 'Consola nocturna', caption: 'Sidebar izquierdo · comandos rápidos · alta densidad', short: 'Operación intensiva' },
   i: { name: 'Lienzo modular', caption: 'Sidebar izquierdo · resumen y bloques de trabajo', short: 'Panorama de trabajo' },
   j: { name: 'Ruta guiada', caption: 'Sidebar izquierdo · prioridades · traspaso guiado', short: 'Avanzar con confianza' },
+  k: { name: 'Arco operativo', caption: 'Sidebar oscuro redondeado · accesos en cuadrícula · formulario centrado', short: 'Redondeado y enfocado' },
 };
 
 const navDefaults = {
@@ -58,6 +59,7 @@ const navDefaults = {
   h: ['operations'],
   i: ['operations'],
   j: ['operations'],
+  k: ['operations'],
 };
 
 const iconPaths = {
@@ -181,7 +183,7 @@ function setView(view) {
 
 function controlBar() {
   return `<header class="lab-bar">
-    <div class="lab-top"><div class="lab-identity"><span class="lab-mark">M</span><div><strong>Medula · exploración de interfaz</strong><span>10 direcciones / 3 vistas cada una · datos de ejemplo</span></div></div>
+    <div class="lab-top"><div class="lab-identity"><span class="lab-mark">M</span><div><strong>Medula · exploración de interfaz</strong><span>11 direcciones / 3 vistas cada una · datos de ejemplo</span></div></div>
     <div class="lab-group views" role="group" aria-label="Elegir vista">
       ${[['stock', 'Stock'], ['detail', 'Producto'], ['transfer', 'Traspaso']].map(([key, label]) => `<button class="lab-view ${state.view === key ? 'active' : ''}" data-view="${key}" aria-pressed="${state.view === key}">${label}</button>`).join('')}
     </div><div class="lab-note"><strong>${concepts[state.concept].short}</strong><span>${concepts[state.concept].caption}</span></div>
@@ -222,6 +224,7 @@ function inventoryChrome() {
     h: `<details class="inventory-h-command"><summary><span>${icon('grid', 17)} Ir a una sección de Inventario</span><b>ABRIR</b></summary><div class="inventory-h-menu"><strong>SECCIONES DISPONIBLES</strong>${sections.map((section, index) => `<div><small>${String(index + 1).padStart(2, '0')}</small>${item(section, true)}</div>`).join('')}</div></details>`,
     i: `<div class="inventory-i-heading"><strong>Espacios de Inventario</strong><span>Accede a una sección</span></div><div class="inventory-i-grid">${all(true)}</div>`,
     j: `<div class="inventory-j-path">${group('01 · Consultar', ['Stock', 'Kardex', 'Valorización'])}${group('02 · Mover', ['Movimientos', 'Transferencias', 'Ajustes'])}${group('03 · Supervisar', ['Conteos', 'Almacenes', 'Alertas'])}</div>`,
+    k: `<div class="inventory-k-grid">${all(true)}</div>`,
   }[state.concept];
   return `<nav class="inventory-chrome inventory-nav-${state.concept}" aria-label="Secciones de Inventario">${content}</nav>`;
 }
@@ -244,6 +247,7 @@ function inventoryActions(layout) {
     h: `<span class="ia-h-label">COMANDOS</span><div class="ia-h-buttons">${alertButton}${adjustButton}${countButton}${exportButton}</div>${theme}`,
     i: `<div class="ia-heading"><div><strong>Herramientas</strong><small>Elige la siguiente operación</small></div>${theme}</div><div class="ia-i-grid">${exportButton}${alertButton}${adjustButton}${countButton}</div>`,
     j: `<div class="ia-heading"><div><strong>Otras tareas</strong><small>Continúa con una acción de inventario</small></div>${theme}</div><div class="ia-j-list">${alertButton}${adjustButton}${countButton}${exportButton}</div>`,
+    k: `<div class="ia-k-actions"><strong>Acciones de stock</strong>${exportButton}${alertButton}${adjustButton}${countButton}</div>${theme}`,
   }[layout];
   return `<section class="inventory-actions ia-${layout}" aria-label="Acciones de stock">${content}</section>`;
 }
@@ -374,7 +378,7 @@ function moduleNav(mode = 'full') {
   }).join('');
   const dashboard = `<span class="real-nav-dashboard real-nav-default-item" title="Dashboard">${icon('grid', 17)}<span>Dashboard</span></span>`;
   return `<div class="real-nav real-nav-${state.concept} ${compact ? 'real-nav-compact' : ''} ${state.moduleSearch.trim() ? 'has-search' : ''}" role="navigation" aria-label="Módulos de Medula ERP">
-    <div class="real-nav-heading"><strong>${{ a: 'MÓDULOS', b: 'Explorar Medula', c: 'ÁREAS', d: 'MÓDULOS', e: 'ÍNDICE DE MÓDULOS', f: 'CENTRO DE TRABAJO', g: 'MÓDULOS', h: 'SYS / NAV', i: 'ESPACIOS', j: 'RUTAS DE TRABAJO' }[state.concept]}</strong><small>41 módulos</small></div>
+    <div class="real-nav-heading"><strong>${{ a: 'MÓDULOS', b: 'Explorar Medula', c: 'ÁREAS', d: 'MÓDULOS', e: 'ÍNDICE DE MÓDULOS', f: 'CENTRO DE TRABAJO', g: 'MÓDULOS', h: 'SYS / NAV', i: 'ESPACIOS', j: 'RUTAS DE TRABAJO', k: 'MÓDULOS' }[state.concept]}</strong><small>41 módulos</small></div>
     <div class="real-nav-search-desktop">${searchInput}</div>
     <button class="real-nav-search-trigger" data-action="toggle-module-search" aria-label="Buscar módulo" title="Buscar módulo">${icon('search', 19)}</button>
     ${state.navSearchOpen ? `<div class="real-nav-search-popover">${searchInput}<div class="real-nav-search-results">${moduleSearchResults()}</div></div>` : ''}
