@@ -1,0 +1,139 @@
+/* Nine ways to navigate the same Inventory sections. */
+.inventory-chrome button{cursor:pointer}
+.inventory-chrome button:focus-visible,.inventory-chrome summary:focus-visible{outline:2px solid var(--parity-accent);outline-offset:2px}
+.inventory-chrome button svg{flex:0 0 auto}
+.inventory-chrome button span{min-width:0}
+.inventory-chrome summary{list-style:none;cursor:pointer}
+.inventory-chrome summary::-webkit-details-marker{display:none}
+.inventory-chrome details[open] summary>svg:last-child{transform:rotate(180deg)}
+
+/* A keeps the familiar underline tabs as the control direction. */
+.inventory-nav-a{position:relative}
+
+/* B treats sections as freely wrapped choices instead of one long strip. */
+.inventory-nav-b{padding:13px clamp(20px,4.8vw,80px) 15px;background:#fafbf8}
+.inventory-b-heading{display:flex;align-items:baseline;gap:11px;margin-bottom:9px}
+.inventory-b-heading strong{font-size:12px;color:#2b5d47}
+.inventory-b-heading span{font-size:10px;color:#718475}
+.inventory-b-pills{display:flex;flex-wrap:wrap;gap:7px}
+.inventory-b-pills button{min-height:34px;padding:7px 12px;border:1px solid #d8e2d7;border-radius:999px;background:#fff;color:#536c58;font:700 11px 'DM Sans',sans-serif}
+.inventory-b-pills button.active{background:#2b5d47;border-color:#2b5d47;color:#fff}
+.inventory-b-pills button:hover:not(.active){background:#e9f1e8}
+
+/* C exposes one compact selector; the full set opens beside the icon rail. */
+.inventory-nav-c{position:relative;z-index:25;display:flex;align-items:center;padding:8px clamp(20px,3.5vw,52px);background:#f5faf8}
+.inventory-c-selector{position:relative;width:min(220px,100%)}
+.inventory-c-selector summary{min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 11px;border:1px solid #cce3dc;border-radius:7px;background:#fff;color:#426b66}
+.inventory-c-selector summary>span{font-size:10px}
+.inventory-c-selector summary strong{display:block;margin-top:2px;font-size:12px;color:#16675d}
+.inventory-c-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;width:min(390px,calc(100vw - 100px));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:10px;border:1px solid #cfe5df;border-radius:9px;background:#fff;box-shadow:0 14px 34px #173c3530}
+.inventory-c-menu button{min-height:38px;display:flex;align-items:center;gap:8px;padding:7px 8px;border:0;border-radius:5px;background:transparent;color:#3d6b64;font:700 10px 'DM Sans',sans-serif;text-align:left}
+.inventory-c-menu button.active,.inventory-c-menu button:hover{background:#dcefe9;color:#16675d}
+
+/* E adds a secondary index to the left of the ledger, inside the workspace. */
+.e-layout{display:grid;grid-template-columns:165px minmax(0,1fr);gap:23px;align-items:start}
+.e-content{min-width:0}
+.inventory-nav-e{position:sticky;top:14px;padding:0;border:0;background:transparent}
+.inventory-e-label{display:block;margin:3px 0 11px;color:#71816f;font-size:9px;letter-spacing:.11em}
+.inventory-e-list{border-top:1px solid #d2dbd0}
+.inventory-e-list>div{display:flex;align-items:center;gap:7px;border-bottom:1px solid #d8e0d5}
+.inventory-e-list small{flex:0 0 17px;color:#91a18f;font:9px ui-monospace,monospace}
+.inventory-e-list button{flex:1;min-width:0;min-height:34px;padding:7px 1px;border:0;background:transparent;color:#58705b;font:700 10px 'DM Sans',sans-serif;text-align:left}
+.inventory-e-list button.active{color:#2f654b}
+.inventory-e-list>div:has(button.active){border-left:2px solid #2f654b;padding-left:4px;background:#eaf1e8}
+.inventory-e-list button:hover{color:#1f563d}
+
+/* F groups the modules by the decision they support. */
+.inventory-nav-f{padding:13px clamp(20px,4vw,66px);background:#fffaf5}
+.inventory-f-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:1468px;margin:auto}
+.inventory-f-groups .inventory-section-group{padding:10px 12px;border:1px solid #eadbd0;border-radius:9px;background:#fffdf9}
+.inventory-f-groups .inventory-section-group>strong{display:block;margin-bottom:8px;color:#9f5538;font-size:10px}
+.inventory-f-groups .inventory-section-group>div{display:flex;flex-wrap:wrap;gap:5px}
+.inventory-f-groups button{min-height:31px;display:inline-flex;align-items:center;gap:5px;padding:5px 7px;border:1px solid #efdfd3;border-radius:5px;background:#fff;color:#76594a;font:700 10px 'DM Sans',sans-serif}
+.inventory-f-groups button svg{width:13px;height:13px}
+.inventory-f-groups button.active{background:#a15532;color:#fff;border-color:#a15532}
+.inventory-f-groups button:hover:not(.active){background:#f7e9dc}
+
+/* G places a compact 3x3 section map within the warehouse sidebar. */
+.inventory-nav-g{position:relative;z-index:24;padding:0 6px 16px;margin:0 0 9px;border:0;border-bottom:1px solid #3c6668;background:transparent;color:#d6e9e2}
+.inventory-g-selector{position:relative}
+.inventory-g-selector summary{min-height:38px;display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid #426d69;border-radius:7px;background:#214a4c;color:#d6e9e2;font-size:10px;font-weight:700}
+.inventory-g-selector summary>span{flex:1}
+.inventory-g-selector summary>svg:last-child{transition:transform .18s}
+.inventory-g-grid{position:absolute;top:calc(100% + 5px);left:0;z-index:28;width:265px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:8px;border:1px solid #477a72;border-radius:9px;background:#174044;box-shadow:0 16px 30px #061d1e55}
+.inventory-g-grid button{min-height:64px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:4px;padding:8px 6px;border:1px solid #396b66;border-radius:5px;background:#205056;color:#d9eee6;font:700 9px 'DM Sans',sans-serif;text-align:left;overflow-wrap:anywhere}
+.inventory-g-grid button.active{background:#dff1e9;border-color:#dff1e9;color:#1b5d57}
+.inventory-g-grid button:hover:not(.active){background:#2d6363}
+
+/* H offers a dark command menu rather than persistent tabs. */
+.inventory-nav-h{position:relative;z-index:24;padding:11px clamp(20px,3.5vw,55px);background:#172a30;border-color:#365159}
+.inventory-h-command{position:relative;max-width:440px}
+.inventory-h-command summary{min-height:39px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:1px solid #4a686b;border-radius:5px;background:#213b40;color:#d9ece7}
+.inventory-h-command summary span{display:flex;align-items:center;gap:9px;font:700 11px ui-monospace,monospace}
+.inventory-h-command summary b{font:700 9px ui-monospace,monospace;color:#b4f4df}
+.inventory-h-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:28;width:min(440px,calc(100vw - 90px));display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:13px;border:1px solid #4b7475;border-radius:6px;background:#1a3237;box-shadow:0 15px 35px #07171b99}
+.inventory-h-menu>strong{grid-column:1/-1;margin:0 0 7px;color:#b4f4df;font:700 9px ui-monospace,monospace;letter-spacing:.1em}
+.inventory-h-menu>div{display:flex;align-items:center;gap:7px;border-bottom:1px solid #35545a}
+.inventory-h-menu small{color:#80aea6;font:9px ui-monospace,monospace}
+.inventory-h-menu button{min-height:34px;display:flex;align-items:center;gap:6px;flex:1;padding:6px 2px;border:0;background:transparent;color:#dfefeb;font:10px ui-monospace,monospace;text-align:left}
+.inventory-h-menu button.active,.inventory-h-menu button:hover{color:#b4f4df}
+
+/* I makes each section a small workspace tile. */
+.inventory-nav-i{padding:14px clamp(20px,3vw,45px) 18px;background:#fff}
+.inventory-i-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;max-width:1500px;margin:0 auto 10px}
+.inventory-i-heading strong{font-size:12px;color:#5e4a78}
+.inventory-i-heading span{font-size:10px;color:#927fa4}
+.inventory-i-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:1500px;margin:auto}
+.inventory-i-grid button{min-height:47px;display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid #e7deee;border-radius:8px;background:#fbf9fd;color:#655378;font:700 10px 'DM Sans',sans-serif;text-align:left}
+.inventory-i-grid button.active{background:#70589d;border-color:#70589d;color:#fff}
+.inventory-i-grid button:hover:not(.active){background:#f0e9f7}
+
+/* J presents three numbered routes, each with its own destinations. */
+.inventory-nav-j{padding:15px clamp(20px,3.5vw,50px);background:#fffdf9}
+.inventory-j-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;max-width:1500px;margin:auto}
+.inventory-j-path .inventory-section-group{position:relative;padding:11px 13px 10px 23px;border-left:2px solid #d1b596;background:#fbf6ee;border-radius:0 7px 7px 0}
+.inventory-j-path .inventory-section-group::before{content:'';position:absolute;left:-6px;top:15px;width:10px;height:10px;border:2px solid #a26337;border-radius:50%;background:#fffdf9}
+.inventory-j-path .inventory-section-group>strong{display:block;margin-bottom:8px;color:#915c38;font-size:10px}
+.inventory-j-path .inventory-section-group>div{display:flex;flex-wrap:wrap;gap:4px}
+.inventory-j-path button{min-height:30px;display:inline-flex;align-items:center;gap:4px;padding:5px 6px;border:0;border-radius:4px;background:transparent;color:#7c6653;font:700 10px 'DM Sans',sans-serif}
+.inventory-j-path button svg{width:13px;height:13px}
+.inventory-j-path button.active{background:#ead9c4;color:#754520}
+.inventory-j-path button:hover{background:#f0e3d2}
+
+@media(max-width:1100px){
+  .e-layout{grid-template-columns:140px minmax(0,1fr);gap:15px}
+  .inventory-f-groups{grid-template-columns:1fr}
+  .inventory-f-groups .inventory-section-group>div{display:flex}
+}
+@media(max-width:900px){
+  .e-layout{display:block}
+  .inventory-nav-e{position:static;margin-bottom:20px}
+  .inventory-e-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid #d8e0d5}
+  .inventory-e-list>div{padding:2px 5px;border-right:1px solid #d8e0d5}
+  .inventory-nav-g{padding:0 0 11px;margin:0 0 10px}
+  .inventory-g-selector summary{width:40px;height:40px;justify-content:center;padding:0}
+  .inventory-g-selector summary span,.inventory-g-selector summary>svg:last-child{display:none}
+  .inventory-g-grid{left:calc(100% + 7px);top:0}
+}
+@media(max-width:650px){
+  .inventory-nav-a{padding-left:10px;padding-right:10px}
+  .inventory-nav-b{padding:12px}
+  .inventory-b-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inventory-b-pills button{min-height:44px;text-align:left}
+  .inventory-nav-c,.inventory-nav-h,.inventory-nav-i,.inventory-nav-j{padding:10px 12px}
+  .inventory-c-selector summary{min-height:44px}
+  .inventory-c-menu{width:min(340px,calc(100vw - 84px))}
+  .inventory-c-menu button{min-height:44px}
+  .inventory-e-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inventory-e-list button{min-height:44px}
+  .inventory-nav-f{padding:10px 12px}
+  .inventory-f-groups button{min-height:44px}
+  .inventory-g-grid{width:min(260px,calc(100vw - 64px))}
+  .inventory-h-command summary{min-height:44px}
+  .inventory-h-menu{grid-template-columns:1fr;width:min(300px,calc(100vw - 85px))}
+  .inventory-h-menu button{min-height:44px}
+  .inventory-i-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inventory-i-grid button{min-height:50px}
+  .inventory-j-path{grid-template-columns:1fr}
+  .inventory-j-path button{min-height:44px}
+}

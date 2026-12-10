@@ -1,0 +1,213 @@
+/* C · Contexto continuo: navy workspace, blue actions and orange context. */
+.concept-c {
+  --c-canvas: #f2f6ff;
+  --c-surface: #fff;
+  --c-ink: #1d2c4d;
+  --c-muted: #52637f;
+  --c-line: #d7e2f4;
+  --c-blue: #2053b7;
+  --c-blue-hover: #173f92;
+  --c-orange: #a54505;
+  --c-orange-bright: #ffbf79;
+  --c-orange-tint: #fff0df;
+  --c-blue-tint: #e6efff;
+  --parity-bg: var(--c-surface);
+  --parity-fg: var(--c-ink);
+  --parity-muted: var(--c-muted);
+  --parity-line: var(--c-line);
+  --parity-active: var(--c-orange-tint);
+  --parity-accent: var(--c-orange);
+  --real-flyout-bg: #1a3561;
+  --real-flyout-ink: #e5edff;
+  background: var(--c-canvas);
+  color: var(--c-ink);
+  accent-color: var(--c-blue);
+  caret-color: var(--c-blue);
+}
+
+.concept-c ::selection { background: #ffd4a7; color: var(--c-ink); }
+.concept-c :is(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--c-blue);
+  outline-offset: 2px;
+}
+
+/* Compact left navigation. */
+.concept-c .c-rail { background: #112a52; color: #d1dffc; }
+.concept-c .c-brand { background: #ffcf9a; }
+.concept-c .real-nav {
+  --real-active-bg: var(--c-orange-bright);
+  --real-active-ink: #142b4d;
+}
+.concept-c .real-nav-group-toggle.active-group { color: var(--c-orange-bright); }
+.concept-c .real-nav-dashboard,
+.concept-c .real-nav-group-toggle,
+.concept-c .real-nav-search-trigger { color: #d1dffc; }
+.concept-c .real-nav-dashboard:hover,
+.concept-c .real-nav-group-toggle:hover,
+.concept-c .real-nav-search-trigger:hover { background: #244678; }
+.concept-c .real-nav-group.flyout-open>.real-nav-group-toggle,
+.concept-c .real-nav-item.current {
+  background: var(--c-orange-bright);
+  color: #142b4d;
+}
+.concept-c .real-nav-group-items,
+.concept-c .real-nav-search-popover { border-color: #496a9e; }
+.concept-c .real-nav-group-items { border-left: 1px solid #ffbf79; }
+.concept-c .real-nav-flyout-title { color: var(--c-orange-bright); }
+.concept-c .c-rail-bottom span { background: #35598b; color: #fff; }
+
+/* Workspace header and section picker. */
+.concept-c .c-top {
+  background: var(--c-surface);
+  border-color: var(--c-line);
+  color: #40567a;
+}
+.concept-c .c-top>div>span:not(.c-top-indicator):not(.c-top-avatar) { color: #647798; }
+.concept-c .c-top-indicator { background: var(--c-orange); }
+.concept-c .c-top-avatar { background: var(--c-blue-tint); color: var(--c-blue); }
+.concept-c .inventory-nav-c {
+  background: #eaf1ff;
+  border-color: var(--c-line);
+}
+.concept-c .inventory-c-selector summary {
+  background: #fff;
+  border-color: #abc3eb;
+  color: #405b88;
+}
+.concept-c .inventory-c-selector summary strong { color: var(--c-blue); }
+.concept-c .inventory-c-menu {
+  border-color: #b9cae8;
+  box-shadow: 0 14px 34px #18335d24;
+}
+.concept-c .inventory-c-menu button { color: #34557f; }
+.concept-c .inventory-c-menu button.active,
+.concept-c .inventory-c-menu button:hover {
+  background: var(--c-orange-tint);
+  color: var(--c-orange);
+}
+
+/* Stock list and context panel. */
+.concept-c .c-head span { color: var(--c-muted); }
+.concept-c .c-head h1,
+.concept-c .c-aside h2 { color: var(--c-ink); }
+.concept-c .c-circle-action,
+.concept-c .button-primary {
+  background: var(--c-blue);
+  border-color: var(--c-blue);
+  color: #fff;
+}
+.concept-c .c-circle-action:hover,
+.concept-c .button-primary:hover {
+  background: var(--c-blue-hover);
+  border-color: var(--c-blue-hover);
+}
+.concept-c .c-compact-stats,
+.concept-c .compact-list,
+.concept-c .compact-row,
+.concept-c .c-side-number,
+.concept-c .c-aside-foot { border-color: var(--c-line); }
+.concept-c .c-compact-stats,
+.concept-c .c-side-number span,
+.concept-c .c-side-list span { color: var(--c-muted); }
+.concept-c .c-compact-stats strong { color: var(--c-blue); }
+.concept-c .c-toolbar .search-field,
+.concept-c .search-field {
+  background: #fff;
+  border-color: #b8cbe8;
+  color: var(--c-ink);
+}
+.concept-c .search-field:focus-within {
+  border-color: var(--c-blue);
+  box-shadow: 0 0 0 3px #2053b721;
+}
+.concept-c .search-field input::placeholder { color: var(--c-muted); }
+.concept-c .filter-pill { color: #415679; }
+.concept-c .filter-pill:hover { background: var(--c-blue-tint); }
+.concept-c .c-toolbar .filter-pill.active,
+.concept-c .filter-pill.active {
+  background: var(--c-orange-tint);
+  color: var(--c-orange);
+}
+.concept-c .compact-row { color: #4b5e7e; }
+.concept-c .compact-row:hover { background: #e6efff; }
+.concept-c .compact-row.selected {
+  background: var(--c-orange-tint);
+  color: var(--c-orange);
+}
+.concept-c .compact-main strong { color: var(--c-ink); }
+.concept-c .compact-main small,
+.concept-c .compact-number small { color: var(--c-muted); }
+.concept-c .compact-number { color: var(--c-blue); }
+.concept-c .compact-row.selected .compact-number { color: var(--c-orange); }
+.concept-c .c-aside {
+  background: var(--c-surface);
+  border-color: var(--c-line);
+}
+.concept-c .c-aside-top,
+.concept-c .c-sku,
+.concept-c .c-aside-foot { color: var(--c-muted); }
+.concept-c .c-preview-symbol { background: var(--c-orange-tint); color: var(--c-orange); }
+.concept-c .c-side-number strong { color: var(--c-orange); }
+.concept-c .c-side-list strong { color: var(--c-ink); }
+.concept-c .button-outline {
+  background: #fff;
+  border-color: #e2b988;
+  color: var(--c-orange);
+}
+.concept-c .button-outline:hover { background: var(--c-orange-tint); }
+.concept-c .button-quiet { color: var(--c-muted); }
+.concept-c .button-quiet:hover,
+.concept-c .icon-button:hover { background: var(--c-blue-tint); }
+.concept-c .ia-c-stack button[data-demo] { background: #eef4ff; }
+.concept-c .ia-c-stack button[data-demo]:nth-child(even) { background: #fff5e9; }
+
+/* Product detail and stock records. */
+.concept-c .back-link { color: var(--c-blue); }
+.concept-c .product-heading h2,
+.concept-c .warehouse-heading strong,
+.concept-c .movement-heading strong,
+.concept-c .warehouse-line strong,
+.concept-c .movement-list b,
+.concept-c .movement-list>div>span:nth-child(2) strong { color: var(--c-ink); }
+.concept-c .product-sku,
+.concept-c .warehouse-heading span,
+.concept-c .movement-heading span,
+.concept-c .warehouse-line span,
+.concept-c .movement-list>div>span:nth-child(2) small { color: var(--c-muted); }
+.concept-c .c-detail-center .product-emblem { background: var(--c-blue-tint); color: var(--c-blue); }
+.concept-c .c-hero-number { border-color: var(--c-line); }
+.concept-c .c-hero-number strong { color: var(--c-orange); }
+.concept-c .c-hero-number span { color: var(--c-muted); }
+.concept-c .c-detail-center .detail-numbers>div { background: #eaf1ff; }
+.concept-c .detail-numbers span { color: var(--c-muted); }
+.concept-c .detail-numbers strong { color: var(--c-ink); }
+.concept-c .warehouse-line,
+.concept-c .movement-list>div:not(.movement-heading) { border-color: var(--c-line); }
+.concept-c .movement-icon { background: var(--c-blue-tint); color: var(--c-blue); }
+.concept-c .stock-table thead { background: #eef3ff; }
+.concept-c .stock-table th { color: #4d6081; border-color: var(--c-line); }
+.concept-c .stock-table td { color: #425574; border-color: #e6ecf7; }
+.concept-c .stock-table tbody tr:hover { background: #f2f6ff; }
+.concept-c .product-link { color: var(--c-ink); }
+.concept-c .product-link small { color: var(--c-muted); }
+.concept-c .product-symbol { background: var(--c-blue-tint); color: var(--c-blue); }
+.concept-c .row-arrow { color: var(--c-blue); }
+.concept-c .row-arrow:hover { background: var(--c-blue-tint); color: var(--c-blue-hover); }
+.concept-c .empty-state { color: var(--c-muted); }
+.concept-c .empty-state strong { color: var(--c-ink); }
+.concept-c .table-scroll { scrollbar-color: #9ab4dc transparent; }
+
+/* Transfer form remains in the right panel. */
+.concept-c .c-transfer-aside>p { color: var(--c-muted); }
+.concept-c .transfer-form label { color: var(--c-ink); }
+.concept-c .transfer-form :is(select, input, textarea) {
+  background: #fbfcff;
+  border-color: #b8cbe8;
+  color: var(--c-ink);
+}
+.concept-c .transfer-form :is(input, textarea)::placeholder { color: var(--c-muted); }
+.concept-c .available-note { background: var(--c-blue-tint); }
+.concept-c .available-note span,
+.concept-c .available-note small { color: var(--c-muted); }
+.concept-c .available-note strong { color: var(--c-blue); }
+.concept-c .demo-disclaimer { color: var(--c-muted); }

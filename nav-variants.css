@@ -1,0 +1,135 @@
+/* Shared module catalog, nine distinct navigation treatments. */
+.real-nav-heading,.real-nav-group-index,.real-nav-item-index,.real-nav-group-count{display:none}
+.real-nav-group-index,.real-nav-item-index{font-style:normal}
+.concept-b .real-nav{--real-active-bg:#e9efe5;--real-active-ink:#2b5d47}
+.concept-f .real-nav{--real-active-bg:#f4e3d7;--real-active-ink:#86462f}
+.concept-i .real-nav{--real-active-bg:#eee5f5;--real-active-ink:#70589d}
+.concept-j .real-nav{--real-active-bg:#f3e8d9;--real-active-ink:#a26337}
+
+@media(min-width:901px){
+  .real-nav-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px 10px}
+  .real-nav-heading strong{font-size:9px;letter-spacing:.11em;line-height:1.25}
+  .real-nav-heading small{font-size:9px;opacity:.6;white-space:nowrap}
+  .real-nav-group-count{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:20px;height:20px;padding:0 4px;border-radius:5px;background:color-mix(in srgb,currentColor 9%,transparent);font-size:9px;font-weight:800;letter-spacing:0}
+  .real-nav-group-toggle>span{flex:1}
+
+  /* A: familiar nested accordion. */
+  .real-nav-a .real-nav-group-count{display:none}
+  .real-nav-a .real-nav-heading{color:#a8c3b4}
+  .real-nav-a .real-nav-group-items{border-left-style:solid}
+
+  /* B: editorial directory, with every area initially open. */
+  .concept-b .lab-sidebar{width:252px;flex-basis:252px;padding:24px 17px 17px}
+  .real-nav-b{max-height:calc(100vh - 290px)}
+  .real-nav-b .real-nav-heading{display:block;padding:3px 4px 15px}
+  .real-nav-b .real-nav-heading strong{display:block;font-size:15px;letter-spacing:-.02em;text-transform:none}
+  .real-nav-b .real-nav-heading small{display:block;margin-top:3px}
+  .real-nav-b .real-nav-search-desktop{padding:0 2px 15px}
+  .real-nav-b .real-nav-dashboard{padding:11px 5px;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent);font-weight:700;opacity:1}
+  .real-nav-b .real-nav-group{margin:0;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+  .real-nav-b .real-nav-group-toggle{min-height:40px;padding:9px 3px;border-radius:0;text-transform:none;font-size:11px;letter-spacing:0}
+  .real-nav-b .real-nav-group-toggle>svg:first-of-type{display:none}
+  .real-nav-b .real-nav-group-count{border-radius:50%;background:transparent;border:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+  .real-nav-b .real-nav-group-items{margin:0;padding:0 0 9px;border:0}
+  .real-nav-b .real-nav-item{min-height:29px;padding:6px 4px 6px 13px;border-radius:0;font-size:10px}
+  .real-nav-b .real-nav-item>svg{display:none}
+  .real-nav-b .real-nav-item.current{border-left:3px solid var(--real-active-ink);padding-left:10px;background:transparent}
+
+  /* E: dense, numbered index for the stock ledger. */
+  .concept-e .e-rail{width:235px;flex-basis:235px}
+  .real-nav-e .real-nav-heading{padding-left:4px;color:#607460}
+  .real-nav-e .real-nav-group{margin-top:3px}
+  .real-nav-e .real-nav-group-toggle{min-height:31px;padding:5px 4px;border-radius:2px;border-bottom:1px solid #dce3d8;font-size:9px;letter-spacing:.05em}
+  .real-nav-e .real-nav-group-toggle>svg:first-of-type{display:none}
+  .real-nav-e .real-nav-group-index{display:inline-block;flex:0 0 24px;color:#7e977e;font:700 10px ui-monospace,monospace}
+  .real-nav-e .real-nav-group-count{height:auto;min-width:auto;background:transparent;color:#8fa18d}
+  .real-nav-e .real-nav-group-items{margin:0;padding:4px 0 6px;border:0}
+  .real-nav-e .real-nav-item{min-height:27px;padding:5px 4px;border-radius:2px;font-size:10px}
+  .real-nav-e .real-nav-item>svg{display:none}
+  .real-nav-e .real-nav-item-index{display:inline-block;flex:0 0 36px;color:#93a294;font:9px ui-monospace,monospace}
+  .real-nav-e .real-nav-item.current{background:#e5eee4}
+
+  /* F: grouped work areas shown as distinct cards. */
+  .concept-f .lab-sidebar{width:238px;flex-basis:238px}
+  .real-nav-f .real-nav-heading{color:#a0644b}
+  .real-nav-f .real-nav-group{margin-top:7px;padding:3px;border:1px solid #e7d7ca;border-radius:10px;background:#fffaf5}
+  .real-nav-f .real-nav-group-toggle{min-height:39px;padding:7px 6px;text-transform:none;letter-spacing:0;font-size:11px}
+  .real-nav-f .real-nav-group-toggle>svg:first-of-type{width:26px;height:26px;padding:5px;border-radius:7px;background:#f6e6dc;color:#a25739}
+  .real-nav-f .real-nav-group-count{background:#f7eadf;color:#9f5538}
+  .real-nav-f .real-nav-group-items{margin:0;padding:3px 5px 8px;border:0}
+  .real-nav-f .real-nav-item{min-height:30px;padding:6px 7px;font-size:10px}
+  .real-nav-f .real-nav-item>svg{display:none}
+  .real-nav-f .real-nav-item:not(.current)::before{content:'•';color:#c58b6c;font-size:15px;line-height:0}
+  .real-nav-f .real-nav-item.current{background:#f4e3d7;color:#86462f}
+
+  /* G: restrained branch map above the warehouse selector. */
+  .real-nav-g{max-height:calc(100vh - 560px);min-height:220px}
+  .real-nav-g .real-nav-heading{color:#9bc8bd}
+  .real-nav-g .real-nav-group{margin-top:3px}
+  .real-nav-g .real-nav-group-toggle{min-height:34px;border-left:2px solid #3f6b67;border-radius:0;padding-left:9px;font-size:9px}
+  .real-nav-g .real-nav-group.is-open .real-nav-group-toggle{border-color:#b8e3cf}
+  .real-nav-g .real-nav-group-count{display:none}
+  .real-nav-g .real-nav-group-items{margin:0 0 4px 11px;padding:3px 0 3px 10px;border-color:#436f69}
+  .real-nav-g .real-nav-item{min-height:29px;padding:5px 4px;font-size:10px}
+  .real-nav-g .real-nav-item>svg{display:none}
+  .real-nav-g .real-nav-item.current{border-radius:3px}
+
+  /* H: compact console commands and numeric references. */
+  .concept-h .lab-sidebar{width:239px;flex-basis:239px}
+  .real-nav-h{font-family:ui-monospace,SFMono-Regular,monospace}
+  .real-nav-h .real-nav-heading{color:#b4f4df}
+  .real-nav-h .real-nav-search-field{border-radius:2px;background:#1b3439}
+  .real-nav-h .real-nav-dashboard{border-bottom:1px solid #3b565b;border-radius:0}
+  .real-nav-h .real-nav-group{margin-top:2px}
+  .real-nav-h .real-nav-group-toggle{min-height:34px;padding:7px 3px;border-radius:0;border-bottom:1px solid #334e53;font-size:9px;letter-spacing:0;text-transform:uppercase}
+  .real-nav-h .real-nav-group-toggle>svg:first-of-type{display:none}
+  .real-nav-h .real-nav-group-index{display:inline-block;flex:0 0 22px;color:#8ab8aa;font-size:9px}
+  .real-nav-h .real-nav-group-count{background:#25464a;color:#b4f4df}
+  .real-nav-h .real-nav-group-items{margin:0;padding:4px 0;border:0}
+  .real-nav-h .real-nav-item{min-height:30px;padding:6px 5px;border-radius:2px;font-size:10px}
+  .real-nav-h .real-nav-item>svg{display:none}
+  .real-nav-h .real-nav-item-index{display:inline-block;flex:0 0 38px;color:#779d95;font-size:9px}
+  .real-nav-h .real-nav-item.current{outline:1px solid #47806d;outline-offset:-1px}
+
+  /* I: modular navigation in soft panels. */
+  .concept-i .lab-sidebar{width:242px;flex-basis:242px}
+  .real-nav-i .real-nav-heading{color:#79628c}
+  .real-nav-i .real-nav-dashboard{padding:10px;background:#f3edf8;border-radius:9px;opacity:1}
+  .real-nav-i .real-nav-group{margin-top:8px;border:1px solid #e9dfee;border-radius:10px;background:#fcfaff;overflow:hidden}
+  .real-nav-i .real-nav-group-toggle{min-height:41px;padding:8px 9px;text-transform:none;letter-spacing:0;font-size:10px}
+  .real-nav-i .real-nav-group-toggle>svg:first-of-type{color:#715a92}
+  .real-nav-i .real-nav-group-count{background:#eee5f5;color:#715a92}
+  .real-nav-i .real-nav-group-items{margin:0;padding:0 7px 8px;border:0}
+  .real-nav-i .real-nav-item{min-height:32px;padding:7px 8px;border-radius:7px;font-size:10px}
+  .real-nav-i .real-nav-item.current{background:#eee5f5}
+
+  /* J: numbered routes with a continuous task line. */
+  .concept-j .lab-sidebar{width:239px;flex-basis:239px}
+  .real-nav-j .real-nav-heading{color:#9b714f}
+  .real-nav-j .real-nav-group{margin-top:8px}
+  .real-nav-j .real-nav-group-toggle{min-height:37px;padding:6px 3px;text-transform:none;letter-spacing:0;font-size:10px}
+  .real-nav-j .real-nav-group-toggle>svg:first-of-type{display:none}
+  .real-nav-j .real-nav-group-index{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid #c9ae91;border-radius:50%;color:#9b714f;font-size:9px}
+  .real-nav-j .real-nav-group-count{background:transparent;color:#a58971}
+  .real-nav-j .real-nav-group-items{margin:0 0 0 15px;padding:2px 0 4px 12px;border-left:1px solid #d9bea2}
+  .real-nav-j .real-nav-item{position:relative;min-height:32px;padding:6px 5px;font-size:10px}
+  .real-nav-j .real-nav-item>svg{display:none}
+  .real-nav-j .real-nav-item-index{display:block;flex:0 0 10px;width:10px;height:10px;border:2px solid #c9aa89;border-radius:50%;font-size:0;background:#fffdf9}
+  .real-nav-j .real-nav-item.current .real-nav-item-index{background:#a26337;border-color:#a26337}
+}
+
+/* C remains a narrow icon rail; its group opens a distinct flyout. */
+.concept-c .real-nav-group-items{border-left:3px solid #72bfae;border-radius:3px 11px 11px 3px}
+.concept-c .real-nav-flyout-title{color:#b8e6d9;text-transform:uppercase;letter-spacing:.08em}
+.concept-c .real-nav-item.current{border-radius:4px}
+
+@media(max-width:900px){
+  .real-nav-heading,.real-nav-group-index,.real-nav-item-index,.real-nav-group-count{display:none!important}
+  .real-nav-group-toggle>svg:first-of-type{display:block!important}
+  .real-nav-item>svg{display:block!important}
+  .real-nav-group-items .real-nav-item-index{display:none!important}
+}
+@media(max-width:650px){
+  .concept-a .a-sidebar{display:flex;width:52px;flex:0 0 52px;min-width:52px}
+  .concept-a .a-sidebar .real-nav{margin:0 auto;width:100%}
+}
