@@ -21,6 +21,29 @@
 }
 
 @media (min-width: 901px) {
+  /* Let the module list take the space between company and profile (or filters).
+     Its inner list keeps scrolling when all modules do not fit. */
+  .concept-a .a-sidebar .real-nav,
+  .concept-b .lab-sidebar .real-nav,
+  .concept-d .lab-sidebar .real-nav,
+  .concept-e .e-rail .real-nav,
+  .concept-f .lab-sidebar .real-nav,
+  .concept-h .lab-sidebar .real-nav,
+  .concept-i .lab-sidebar .real-nav,
+  .concept-j .lab-sidebar .real-nav,
+  .concept-k .lab-sidebar .real-nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  /* F uses separate navigation cards; distribute those cards down the rail. */
+  .concept-f .real-nav-scroll {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
   .concept-a .a-sidebar,
   .concept-b .lab-sidebar,
   .concept-e .e-rail,
