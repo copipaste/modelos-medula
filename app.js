@@ -438,12 +438,12 @@ function cRail() {
 }
 
 function cStockCenter() {
-  return `<section class="c-center"><div class="c-head"><div><span>Autopartes Méndez / Inventario</span><h1>Stock</h1></div><button class="c-circle-action" data-view="transfer" title="Transferir Stock" aria-label="Transferir Stock">${icon('plus', 21)}</button></div>${metricBand('metric-c')}<div class="c-toolbar">${searchControl('Buscar producto o ubicación')}${filterControls()}</div>${compactList()}${stockRecordPanel()}</section>`;
+  return `<main class="c-center"><div class="c-head"><div><span>Autopartes Méndez / Inventario</span><h1>Stock</h1></div><button class="c-circle-action" data-view="transfer" title="Transferir Stock" aria-label="Transferir Stock">${icon('plus', 21)}</button></div>${metricBand('metric-c')}<div class="c-toolbar">${searchControl('Buscar producto o ubicación')}${filterControls()}</div>${compactList()}${stockRecordPanel()}</main>`;
 }
 
 function cDetailCenter() {
   const product = selectedProduct();
-  return `<section class="c-center c-detail-center"><button class="back-link" data-view="stock">${icon('back', 16)} Todos los productos</button>${productHeading(product)}${detailTabs()}<div class="c-hero-number"><strong>${number(available(product))}</strong><span>unidades disponibles</span></div>${detailNumbers(product)}${warehouseBreakdown(product)}${movementList()}</section>`;
+  return `<main class="c-center c-detail-center"><button class="back-link" data-view="stock">${icon('back', 16)} Todos los productos</button>${productHeading(product)}${detailTabs()}<div class="c-hero-number"><strong>${number(available(product))}</strong><span>unidades disponibles</span></div>${detailNumbers(product)}${warehouseBreakdown(product)}${movementList()}</main>`;
 }
 
 function cAside() {
