@@ -3,6 +3,7 @@
 .concept .medula-brand img{display:block;max-width:none;filter:none;object-fit:contain;object-position:center}
 .concept .medula-brand .medula-brand-icon{width:28px;height:28px;flex:0 0 28px}
 .concept .medula-brand .medula-brand-wordmark{width:auto;height:25px;max-height:25px}
+.lab-sidebar-brand>.medula-brand{display:inline-flex;opacity:1}
 .medula-brand-compact .medula-brand-wordmark{display:none!important}
 @media(max-width:900px){
   .concept .medula-brand .medula-brand-wordmark{display:none}

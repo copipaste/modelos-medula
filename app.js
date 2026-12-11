@@ -390,7 +390,7 @@ function aSidebar() {
 
 function sharedSidebar(key) {
   return `<aside class="lab-sidebar lab-sidebar-${key}" aria-label="Navegación principal">
-    <div class="lab-sidebar-brand">${medulaBrand(['h', 'k'].includes(key) ? 'white' : 'black')}</div>
+    <div class="lab-sidebar-brand">${medulaBrand(['b', 'h', 'k'].includes(key) ? 'white' : 'black')}</div>
     <div class="lab-sidebar-company"><span class="lab-sidebar-avatar">AM</span><span><strong>Autopartes Méndez</strong><small>Empresa activa</small></span></div>
     ${moduleNav()}
     <div class="lab-sidebar-user"><span class="lab-sidebar-avatar">JM</span><span><strong>Jhoel Méndez</strong><small>Administrador</small></span></div>
