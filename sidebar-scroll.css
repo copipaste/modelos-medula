@@ -1,0 +1,69 @@
+/* Keep navigation beside long tables instead of stretching it to page height. */
+.concept:not(.concept-d):not(.concept-k) { overflow: clip; }
+
+.concept-a .a-sidebar,
+.concept-b .lab-sidebar,
+.concept-c .c-rail,
+.concept-e .e-rail,
+.concept-f .lab-sidebar,
+.concept-g .g-rail,
+.concept-h .lab-sidebar,
+.concept-i .lab-sidebar,
+.concept-j .lab-sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  min-height: 0;
+}
+
+@media (min-width: 901px) {
+  .concept-a .a-sidebar,
+  .concept-b .lab-sidebar,
+  .concept-e .e-rail,
+  .concept-f .lab-sidebar,
+  .concept-g .g-rail,
+  .concept-h .lab-sidebar,
+  .concept-i .lab-sidebar,
+  .concept-j .lab-sidebar {
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  /* The warehouse section picker must fit inside its scrollable sidebar. */
+  .concept-g .inventory-g-grid { width: 100%; }
+
+  /* Show the active module before the warehouse tools; scroll the whole rail. */
+  .concept-g .g-rail .real-nav { flex: none; min-height: 0; max-height: none; }
+  .concept-g .real-nav-scroll { flex: none; overflow: visible; }
+}
+
+@media (max-width: 900px) {
+  /* G has more compact controls than the other rails. Keep its lower actions
+     reachable, while its flyouts open over the workspace. */
+  .concept-g .g-rail {
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    z-index: 40;
+  }
+
+  .concept-g .real-nav-group-items,
+  .concept-g .real-nav-search-popover,
+  .concept-g .inventory-g-grid {
+    position: fixed;
+    left: 76px;
+    top: 120px;
+    z-index: 70;
+  }
+}
+
+@media (max-width: 650px) {
+  .concept-g .real-nav-group-items,
+  .concept-g .real-nav-search-popover,
+  .concept-g .inventory-g-grid { left: 64px; }
+}
