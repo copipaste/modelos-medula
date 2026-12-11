@@ -1,0 +1,11 @@
+/* Official Medula symbol and wordmark, shared by all eleven concepts. */
+.medula-brand{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%;line-height:0}
+.concept .medula-brand img{display:block;max-width:none;filter:none;object-fit:contain;object-position:center}
+.concept .medula-brand .medula-brand-icon{width:28px;height:28px;flex:0 0 28px}
+.concept .medula-brand .medula-brand-wordmark{width:auto;height:25px;max-height:25px}
+.medula-brand-compact .medula-brand-wordmark{display:none!important}
+@media(max-width:900px){
+  .concept .medula-brand .medula-brand-wordmark{display:none}
+  .concept .medula-brand .medula-brand-icon{width:28px;height:28px;flex-basis:28px}
+  .concept-a .a-brand{justify-content:center;padding:0}
+}

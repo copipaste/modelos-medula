@@ -103,6 +103,11 @@ const iconPaths = {
 };
 
 const icon = (name, size = 18) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.grid}</svg>`;
+const brandBase = '/brand';
+function medulaBrand(color = 'black', compact = false) {
+  const suffix = color === 'white' ? '-white' : '';
+  return `<span class="medula-brand${compact ? ' medula-brand-compact' : ''}" role="img" aria-label="Medula ERP"><img class="medula-brand-icon" src="${brandBase}/logo-medula-icon${suffix}.png" alt="" /><img class="medula-brand-wordmark" src="${brandBase}/logo-medula-wordmark${suffix}.png" alt="" /></span>`;
+}
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const number = (value) => new Intl.NumberFormat('es-BO').format(value);
 const money = (value) => `Bs ${new Intl.NumberFormat('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)}`;
@@ -380,12 +385,12 @@ function moduleNav(mode = 'full') {
 }
 
 function aSidebar() {
-  return `<aside class="a-sidebar"><div class="a-brand"><img src="/brand/logo-medula-wordmark.png" alt="Medula ERP" /></div><div class="a-company"><span class="company-avatar">AM</span><span><strong>Autopartes Méndez</strong><small>Empresa activa</small></span>${icon('down', 15)}</div>${moduleNav()}<div class="a-sidebar-bottom"><span class="user-avatar">JM</span><span><strong>Jhoel Méndez</strong><small>Administrador</small></span>${icon('more', 18)}</div></aside>`;
+  return `<aside class="a-sidebar"><div class="a-brand">${medulaBrand('white')}</div><div class="a-company"><span class="company-avatar">AM</span><span><strong>Autopartes Méndez</strong><small>Empresa activa</small></span>${icon('down', 15)}</div>${moduleNav()}<div class="a-sidebar-bottom"><span class="user-avatar">JM</span><span><strong>Jhoel Méndez</strong><small>Administrador</small></span>${icon('more', 18)}</div></aside>`;
 }
 
 function sharedSidebar(key) {
   return `<aside class="lab-sidebar lab-sidebar-${key}" aria-label="Navegación principal">
-    <div class="lab-sidebar-brand"><img src="/brand/logo-medula-wordmark.png" alt="Medula ERP" /><span>ERP</span></div>
+    <div class="lab-sidebar-brand">${medulaBrand(['h', 'k'].includes(key) ? 'white' : 'black')}</div>
     <div class="lab-sidebar-company"><span class="lab-sidebar-avatar">AM</span><span><strong>Autopartes Méndez</strong><small>Empresa activa</small></span></div>
     ${moduleNav()}
     <div class="lab-sidebar-user"><span class="lab-sidebar-avatar">JM</span><span><strong>Jhoel Méndez</strong><small>Administrador</small></span></div>
@@ -429,7 +434,7 @@ function renderB() {
 }
 
 function cRail() {
-  return `<aside class="c-rail"><div class="c-brand" title="Medula ERP"><img src="/brand/logo-medula-icon.png" alt="Medula ERP" /></div>${moduleNav('compact')}<div class="c-rail-bottom"><span>JM</span></div></aside>`;
+  return `<aside class="c-rail"><div class="c-brand" title="Medula ERP">${medulaBrand('black', true)}</div>${moduleNav('compact')}<div class="c-rail-bottom"><span>JM</span></div></aside>`;
 }
 
 function cStockCenter() {
@@ -454,7 +459,7 @@ function renderC() {
 function render() {
   const query = new URLSearchParams({ design: state.concept, view: state.view });
   history.replaceState(null, '', `${location.pathname}?${query}`);
-  const extraApi = { state, products, stockRecords, icon, number, money, total, available, status, selectedProduct, selectedTransferProduct, selectedAvailable, scopedRecords, filteredRecords, filteredProducts, searchControl, filterControls, emptyState, stockTable, stockRecordPanel, compactList, metricBand, warehouseBreakdown, movementList, productHeading, detailNumbers, detailTabs, transferFields, transferSuccess, escapeHtml, sharedSidebar, moduleNav, inventoryChrome, inventoryActions };
+  const extraApi = { state, products, stockRecords, icon, number, money, total, available, status, selectedProduct, selectedTransferProduct, selectedAvailable, scopedRecords, filteredRecords, filteredProducts, searchControl, filterControls, emptyState, stockTable, stockRecordPanel, compactList, metricBand, warehouseBreakdown, movementList, productHeading, detailNumbers, detailTabs, transferFields, transferSuccess, escapeHtml, medulaBrand, sharedSidebar, moduleNav, inventoryChrome, inventoryActions };
   root.classList.add('lab-bar-hidden');
   root.innerHTML = `${floatingSwitcher()}${state.concept === 'a' ? renderA() : state.concept === 'b' ? renderB() : state.concept === 'c' ? renderC() : renderExtra(state.concept, state.view, extraApi)}${state.demoMessage ? `<div class="demo-toast" role="status"><span>${escapeHtml(state.demoMessage)}</span><button type="button" data-action="close-demo" aria-label="Cerrar aviso">${icon('close', 15)}</button></div>` : ''}`;
   document.title = `${concepts[state.concept].name} · ${state.view === 'stock' ? 'Stock' : state.view === 'detail' ? 'Producto' : 'Traspaso'} · Medula ERP`;

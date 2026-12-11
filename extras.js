@@ -1,8 +1,7 @@
 export function renderExtra(key, view, ui) {
-  const { state, products, icon, number, money, total, available, status, selectedProduct, filteredProducts, searchControl, filterControls, emptyState, stockTable, compactList, metricBand, warehouseBreakdown, movementList, productHeading, detailNumbers, transferFields, transferSuccess, escapeHtml, sharedSidebar, moduleNav, inventoryChrome, inventoryActions, detailTabs, stockRecordPanel, selectedTransferProduct, selectedAvailable, scopedRecords, filteredRecords, stockRecords } = ui;
+  const { state, products, icon, number, money, total, available, status, selectedProduct, filteredProducts, searchControl, filterControls, emptyState, stockTable, compactList, metricBand, warehouseBreakdown, movementList, productHeading, detailNumbers, transferFields, transferSuccess, escapeHtml, medulaBrand, sharedSidebar, moduleNav, inventoryChrome, inventoryActions, detailTabs, stockRecordPanel, selectedTransferProduct, selectedAvailable, scopedRecords, filteredRecords, stockRecords } = ui;
   const product = selectedProduct();
   const transferProduct = selectedTransferProduct();
-  const logo = `<img src="/brand/logo-medula-wordmark.png" alt="Medula ERP" />`;
   const companyContext = `<div class="rail-company" role="group" title="Empresa activa: Autopartes Méndez" aria-label="Empresa activa: Autopartes Méndez"><span class="rail-context-avatar" aria-hidden="true">AM</span><span class="rail-context-copy"><strong>Autopartes Méndez</strong><small>Empresa activa</small></span></div>`;
   const userContext = `<div class="rail-user" role="group" title="Usuario: Jhoel Méndez, Administrador" aria-label="Usuario: Jhoel Méndez, Administrador"><span class="rail-context-avatar" aria-hidden="true">JM</span><span class="rail-context-copy"><strong>Jhoel Méndez</strong><small>Administrador</small></span></div>`;
   const form = () => state.submitted ? transferSuccess() : transferFields();
@@ -29,7 +28,7 @@ export function renderExtra(key, view, ui) {
       ['normal', 'Normal', rows.filter((record) => record.status === 'normal').length],
       ['empty', 'Sin stock', rows.filter((record) => record.status === 'sin-stock').length],
     ];
-    return `<aside class="e-rail" aria-label="Navegación principal"><div class="e-brand">${logo}</div>${companyContext}${moduleNav()}<div class="e-sidebar-context"><div class="e-rail-label e-filter-label">FILTRAR REGISTROS</div>${filters.map(([key, label, count]) => `<button class="e-filter ${state.status === key ? 'active' : ''}" data-status="${key}"><span>${label}</span><b>${count}</b></button>`).join('')}</div>${userContext}</aside>`;
+    return `<aside class="e-rail" aria-label="Navegación principal"><div class="e-brand">${medulaBrand()}</div>${companyContext}${moduleNav()}<div class="e-sidebar-context"><div class="e-rail-label e-filter-label">FILTRAR REGISTROS</div>${filters.map(([key, label, count]) => `<button class="e-filter ${state.status === key ? 'active' : ''}" data-status="${key}"><span>${label}</span><b>${count}</b></button>`).join('')}</div>${userContext}</aside>`;
   }
 
   function renderE() {
@@ -62,7 +61,7 @@ export function renderExtra(key, view, ui) {
 
   function gRail() {
     const locations = [['central', 'Almacén central', '5 refs.'], ['norte', 'Sucursal Norte', '4 refs.'], ['taller', 'Taller', '5 refs.']];
-    return `<aside class="g-rail" aria-label="Navegación principal"><div class="g-brand">${logo}</div>${companyContext}${moduleNav()}${inventoryChrome()}<div class="g-sidebar-context"><div class="g-rail-title g-locations-title">EXPLORAR ALMACENES</div>${locations.map(([id, label, count]) => `<button class="g-location ${state.warehouse === id ? 'active' : ''}" data-warehouse="${id}" title="${label}">${icon('warehouse', 17)}<span>${label}<small>${count}</small></span></button>`).join('')}</div>${view === 'stock' ? inventoryActions('g') : ''}<div class="g-rail-tip"><strong>3 sedes activas</strong><p>Compara existencias antes de planificar un movimiento.</p></div>${userContext}</aside>`;
+    return `<aside class="g-rail" aria-label="Navegación principal"><div class="g-brand">${medulaBrand('white')}</div>${companyContext}${moduleNav()}${inventoryChrome()}<div class="g-sidebar-context"><div class="g-rail-title g-locations-title">EXPLORAR ALMACENES</div>${locations.map(([id, label, count]) => `<button class="g-location ${state.warehouse === id ? 'active' : ''}" data-warehouse="${id}" title="${label}">${icon('warehouse', 17)}<span>${label}<small>${count}</small></span></button>`).join('')}</div>${view === 'stock' ? inventoryActions('g') : ''}<div class="g-rail-tip"><strong>3 sedes activas</strong><p>Compara existencias antes de planificar un movimiento.</p></div>${userContext}</aside>`;
   }
 
   function gLocationName(id) { return { central: 'Almacén central', norte: 'Sucursal Norte', taller: 'Taller' }[id]; }
@@ -76,7 +75,7 @@ export function renderExtra(key, view, ui) {
   }
 
   function renderH() {
-    const header = `<header class="h-nav"><div><strong>MEDULA / OPERACIONES</strong><small>Autopartes Méndez · entorno de ejemplo</small></div><span class="h-location">${view === 'transfer' ? 'TRASPASOS' : 'INVENTARIO'}</span></header>`;
+    const header = `<header class="h-nav"><div><strong>OPERACIONES</strong><small>Autopartes Méndez · entorno de ejemplo</small></div><span class="h-location">${view === 'transfer' ? 'TRASPASOS' : 'INVENTARIO'}</span></header>`;
     let content;
     if (view === 'stock') content = `<div class="h-head"><div><span>LIVE / INVENTARIO</span><h1>Centro de operaciones</h1><p>Existencias, reservas y excepciones en una sola superficie.</p></div><button class="h-primary" data-view="transfer">${icon('plus', 16)} Nuevo traspaso</button></div>${inventoryActions('h')}${metricBand('metric-h')}<div class="h-table"><div class="h-toolbar">${searchControl('Buscar SKU o producto')}${filterControls()}</div>${stockTable('table-h')}</div>`;
     else if (view === 'detail') content = `<div class="h-head">${back}<button class="h-primary" data-view="transfer">Traspasar ${icon('arrow', 16)}</button></div><div class="h-detail"><section>${productHeading(product)}${detailTabs()}<div class="h-big-number"><span>Disponible</span><strong>${number(available(product))}</strong></div>${detailNumbers(product)}${warehouseBreakdown(product)}</section><aside><span>ACTIVIDAD</span>${movementList()}<div class="h-identity"><span>SKU</span><strong>${product.sku}</strong><span>Categoría</span><strong>${product.category}</strong></div></aside></div>`;

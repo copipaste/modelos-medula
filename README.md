@@ -4,6 +4,8 @@ Proyecto independiente para compartir las propuestas de interfaz de Inventario. 
 
 Los once sidebars muestran el catálogo completo de Medula ERP: Dashboard y 41 módulos agrupados como en la navegación actual. Los grupos se despliegan y los módulos se pueden buscar. Solo **Inventario & Almacenes** abre vistas del prototipo; los demás aparecen para comparar el diseño. En la aplicación real, el plan, los módulos habilitados y los permisos determinan cuáles se muestran a cada usuario. Este catálogo es una copia estática; si la navegación del producto cambia, actualiza `modules.js` y vuelve a desplegar.
 
+Todos los sidebars usan el símbolo y el nombre oficiales de Medula, tomados de `ClienteFrontend/public/logos/` y copiados a `public/brand/` para que este proyecto pueda desplegarse por separado. Los sidebars compactos muestran solo el símbolo.
+
 Las tres vistas ya representan las acciones, campos y datos principales del Inventario actual con ejemplos por almacén. Las acciones fuera de estos tres recorridos muestran un aviso de maqueta. La [revisión de fidelidad](REVISION_PARIDAD.md) enumera las diferencias con la aplicación actual.
 
 ## Ejecutar en local
